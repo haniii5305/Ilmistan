@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ILMISTAN National Drive — علم ہر گھر تک</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060f0a;
+  --bg2:#081209;
+  --surface:#0e1f12;
+  --surface2:#122818;
+  --gold:#4ade80;
+  --gold2:#86efac;
+  --teal:#22c55e;
+  --teal2:#bbf7d0;
+  --white:#edf7f0;
+  --muted:#7aa882;
+  --border:rgba(74,222,128,0.09);
+  --yellow:#FFD600;
+  --punjab:#4ade80;
+  --sindh:#22c55e;
+  --kpk:#86efac;
+  --baloch:#f87171;
+  --ajk:#60a5fa;
+  --gb:#a78bfa;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:rgba(6,15,10,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  color:var(--white);letter-spacing:-0.5px;
+}
+.logo span{color:var(--gold)}
+.nav-tag{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;
+  border:1px solid rgba(74,222,128,0.3);
+  padding:5px 14px;border-radius:2px;
+}
+
+/* HERO */
+.hero{
+  min-height:45vh;
+  display:flex;align-items:center;
+  padding:120px 48px 60px;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 20% 50%, rgba(34,197,94,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 80% 30%, rgba(74,222,128,0.05) 0%, transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-content{position:relative;max-width:800px;margin:0 auto;text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(74,222,128,0.35);
+  background:rgba(74,222,128,0.07);
+  color:var(--gold);
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;
+  padding:7px 18px;border-radius:2px;margin-bottom:28px;
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.7)}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,6vw,80px);
+  font-weight:700;line-height:0.95;
+  letter-spacing:-3px;margin-bottom:12px;
+}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:22px;color:var(--muted);
+  margin:16px 0 20px;direction:rtl;
+}
+.hero-desc{
+  font-size:15px;color:var(--muted);line-height:1.75;
+  max-width:580px;margin:0 auto 0;font-weight:300;
+}
+.hero-desc strong{color:var(--teal);font-weight:600}
+
+/* STATS BAR */
+.stats-bar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:28px 48px;
+}
+.stats-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(5,1fr);
+}
+.stat-item{
+  text-align:center;padding:12px 20px;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:700;line-height:1;
+  color:var(--gold);margin-bottom:4px;
+}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:500}
+
+/* MAIN LAYOUT */
+.main-layout{
+  display:grid;
+  grid-template-columns:1fr 380px;
+  min-height:calc(100vh - 200px);
+  max-width:1400px;
+  margin:0 auto;
+  padding:40px 48px;
+  gap:32px;
+}
+
+/* MAP CONTAINER */
+.map-container{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  min-height:600px;
+}
+.map-header{
+  padding:20px 28px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.map-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;
+}
+.map-subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+.map-legend{
+  display:flex;gap:16px;flex-wrap:wrap;
+}
+.legend-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--muted);cursor:pointer;
+  transition:color .2s;
+}
+.legend-item:hover{color:var(--white)}
+.legend-dot{
+  width:10px;height:10px;border-radius:50%;flex-shrink:0;
+}
+
+/* SVG MAP */
+.map-svg-wrap{
+  padding:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+svg.pakistan-map{
+  width:100%;max-width:600px;height:auto;
+  filter:drop-shadow(0 0 40px rgba(34,197,94,0.05));
+}
+
+/* Province paths */
+.province{
+  fill:var(--surface2);
+  stroke:rgba(74,222,128,0.2);
+  stroke-width:1.5;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.province:hover{stroke:rgba(74,222,128,0.7);stroke-width:2}
+.province.punjab{fill:#0a1f0d}
+.province.sindh{fill:#081a0b}
+.province.kpk{fill:#0c2010}
+.province.baloch{fill:#060f07}
+.province.ajk{fill:#091a0c}
+.province.gb{fill:#0b1f0e}
+.province.active-punjab{fill:rgba(74,222,128,0.15);stroke:#4ade80;stroke-width:2}
+.province.active-sindh{fill:rgba(34,197,94,0.15);stroke:#22c55e;stroke-width:2}
+.province.active-kpk{fill:rgba(134,239,172,0.15);stroke:#86efac;stroke-width:2}
+.province.active-baloch{fill:rgba(248,113,113,0.12);stroke:#f87171;stroke-width:2}
+.province.active-ajk{fill:rgba(96,165,250,0.15);stroke:#60a5fa;stroke-width:2}
+.province.active-gb{fill:rgba(167,139,250,0.15);stroke:#a78bfa;stroke-width:2}
+
+/* TARGET PINS */
+.pin-group{cursor:pointer}
+.pin-circle{
+  transition:all 0.3s;
+  filter:drop-shadow(0 0 6px rgba(74,222,128,0.5));
+}
+.pin-group:hover .pin-circle{
+  filter:drop-shadow(0 0 12px rgba(74,222,128,0.9));
+}
+.pin-pulse{
+  animation:pinPulse 2s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes pinPulse{
+  0%,100%{opacity:0.6;transform:scale(1)}
+  50%{opacity:0;transform:scale(2.5)}
+}
+
+/* SIDEBAR */
+.sidebar{
+  display:flex;flex-direction:column;
+  gap:16px;
+}
+.phase-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.phase-card:hover{border-color:rgba(74,222,128,0.3);transform:translateX(-2px)}
+.phase-card.active{border-color:rgba(74,222,128,0.5)}
+.phase-header{
+  padding:16px 20px;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--border);
+}
+.phase-dot{
+  width:12px;height:12px;border-radius:50%;flex-shrink:0;
+}
+.phase-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;line-height:1;
+}
+.phase-months{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:0.5px}
+.phase-arrow{
+  margin-left:auto;
+  color:var(--muted);font-size:12px;
+  transition:transform 0.3s;
+}
+.phase-card.active .phase-arrow{transform:rotate(90deg);color:var(--gold)}
+.phase-body{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s ease;
+}
+.phase-card.active .phase-body{max-height:500px}
+.phase-content{padding:16px 20px;}
+.target-area{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(74,222,128,0.05);
+}
+.target-area:last-child{border-bottom:none}
+.target-icon{
+  width:32px;height:32px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+  background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.15);
+}
+.target-name{font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px}
+.target-detail{font-size:11px;color:var(--muted);line-height:1.5}
+.target-villages{
+  margin-left:auto;flex-shrink:0;
+  background:rgba(74,222,128,0.1);
+  border:1px solid rgba(74,222,128,0.2);
+  color:var(--gold);
+  font-size:10px;font-weight:700;
+  padding:3px 8px;border-radius:20px;
+  letter-spacing:0.5px;
+}
+
+/* DETAIL PANEL */
+.detail-panel{
+  position:absolute;
+  bottom:20px;left:20px;
+  background:rgba(6,15,10,0.95);
+  border:1px solid rgba(74,222,128,0.3);
+  border-radius:8px;
+  padding:20px 24px;
+  min-width:260px;
+  max-width:320px;
+  backdrop-filter:blur(20px);
+  opacity:0;transform:translateY(10px);
+  transition:all 0.3s;
+  pointer-events:none;
+  z-index:10;
+}
+.detail-panel.visible{opacity:1;transform:translateY(0)}
+.detail-province{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+.detail-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.detail-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:13px;color:var(--muted);direction:rtl;margin-bottom:12px}
+.detail-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.detail-stat{background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.1);border-radius:4px;padding:8px 12px}
+.detail-stat-num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);font-weight:700;line-height:1}
+.detail-stat-label{font-size:10px;color:var(--muted);letter-spacing:0.5px;margin-top:2px}
+.detail-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* TIMELINE */
+.timeline-section{
+  padding:60px 48px;
+  border-top:1px solid var(--border);
+  background:var(--surface);
+}
+.timeline-inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3.5vw,44px);
+  font-weight:700;line-height:1.1;letter-spacing:-1px;
+  margin-bottom:40px;
+}
+.section-title em{color:var(--teal);font-style:italic}
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:0;
+  position:relative;
+}
+.timeline::before{
+  content:'';
+  position:absolute;
+  top:26px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--teal),var(--gold),var(--teal));
+  opacity:0.3;
+}
+.timeline-item{
+  text-align:center;padding:0 16px;position:relative;
+}
+.timeline-dot{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  border:2px solid;
+  font-size:18px;
+  position:relative;z-index:1;
+  background:var(--bg);
+}
+.timeline-period{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.timeline-province{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.timeline-villages{font-size:12px;color:var(--muted)}
+.timeline-villages strong{color:var(--gold);font-weight:700}
+
+/* MISSION */
+.mission-section{
+  padding:80px 48px;
+  border-top:1px solid var(--border);
+}
+.mission-inner{max-width:700px;margin:0 auto;text-align:center}
+.mission-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,3vw,40px);
+  font-weight:600;font-style:italic;
+  line-height:1.4;letter-spacing:-0.5px;
+  color:var(--white);margin-bottom:16px;
+}
+.mission-quote span{color:var(--gold)}
+.mission-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:20px;color:var(--muted);
+  direction:rtl;margin-bottom:24px;
+}
+.mission-sub{font-size:14px;color:var(--muted);line-height:1.8}
+
+/* FOOTER */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:32px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-left .logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700}
+.footer-left .logo span{color:var(--gold)}
+.footer-tagline{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:0.5px}
+.footer-right{font-size:11px;color:rgba(122,168,130,0.5);letter-spacing:0.5px}
+
+@media(max-width:900px){
+  nav{padding:16px 20px}
+  .hero{padding:100px 20px 48px}
+  .stats-bar{padding:20px}
+  .stats-inner{grid-template-columns:repeat(3,1fr)}
+  .stat-item:nth-child(4),.stat-item:nth-child(5){display:none}
+  .main-layout{grid-template-columns:1fr;padding:20px}
+  .map-container{min-height:400px}
+  .timeline{grid-template-columns:1fr 1fr;gap:24px}
+  .timeline::before{display:none}
+  .timeline-section,.mission-section{padding:48px 20px}
+  footer{flex-direction:column;gap:12px;padding:24px 20px;text-align:center}
+}
+
+/* entrance animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.7s ease forwards;opacity:0}
+.fade-up:nth-child(1){animation-delay:0.1s}
+.fade-up:nth-child(2){animation-delay:0.2s}
+.fade-up:nth-child(3){animation-delay:0.3s}
+.fade-up:nth-child(4){animation-delay:0.4s}
+.fade-up:nth-child(5){animation-delay:0.5s}
+
+.nav-links a.active{color:var(--white);border-bottom:2px solid var(--gold);padding-bottom:2px}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--muted);
+  font-size:18px;padding:6px 12px;border-radius:4px;cursor:pointer}
+@media(max-width:768px){
+  nav{flex-wrap:wrap;padding:14px 20px;gap:10px}
+  .nav-toggle{display:block}
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;background:var(--surface);
+    border:1px solid var(--border);border-radius:8px;padding:8px 0;order:3}
+  .nav-links.open{display:flex}
+  .nav-links li a{padding:12px 20px;display:block;border-bottom:1px solid var(--border)}
+  .nav-links li:last-child a{border-bottom:none}
+  .nav-cta{font-size:12px;padding:8px 16px}
+  .logo{font-size:20px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo" style="text-decoration:none">Ilm<span>istan</span> <sub>علم</sub></a>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="drive.html" class="active">National Drive</a></li>
+    <li><a href="volunteer.html">Volunteer</a></li>
+    <li><a href="index.html#programs">Programs</a></li>
+    <li><a href="index.html#enroll">Enroll</a></li>
+  </ul>
+  <a href="index.html#enroll" class="nav-cta">Apply Now →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Pakistan National Drive · 2027</div>
+    <h1>علم ہر گھر تک<br><em>Ilm Har Ghar Tak</em></h1>
+    <div class="hero-urdu">ہر گاؤں۔ ہر بچہ۔ ہر خواب۔</div>
+    <p class="hero-desc">52 weekends. 104 remote villages. 5 provinces. One ILMISTAN bus carrying <strong>free education</strong> to the children Pakistan forgot.</p>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item fade-up">
+      <div class="stat-num">52</div>
+      <div class="stat-label">Weekends</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">104</div>
+      <div class="stat-label">Villages</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Provinces</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Team Members</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">5K+</div>
+      <div class="stat-label">Students Reached</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- MAP -->
+  <div class="map-container">
+    <div class="map-header">
+      <div>
+        <div class="map-title">Target Areas Map</div>
+        <div class="map-subtitle">Click a province or pin to explore · 2027 Drive Route</div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>Punjab</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Sindh</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#86efac"></div>KPK</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>Balochistan</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#60a5fa"></div>AJK</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>GB</div>
+      </div>
+    </div>
+
+    <div class="map-svg-wrap">
+      <svg class="pakistan-map" viewBox="0 0 520 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glowGreen" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#4ade80" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Gilgit-Baltistan (North) -->
+        <path class="province gb" id="gb"
+          d="M160,20 L200,15 L250,18 L290,22 L310,35 L320,55 L305,75 L280,85 L255,80 L230,90 L210,85 L190,95 L170,90 L155,75 L148,55 Z"
+          onclick="showProvince('gb')"
+          data-name="Gilgit-Baltistan" data-urdu="گلگت بلتستان" data-villages="14" data-months="Oct–Nov" data-literacy="46%"/>
+
+        <!-- AJK (Northeast) -->
+        <path class="province ajk" id="ajk"
+          d="M305,75 L330,70 L345,85 L340,105 L320,115 L305,105 L298,90 Z"
+          onclick="showProvince('ajk')"
+          data-name="Azad Kashmir" data-urdu="آزاد کشمیر" data-villages="6" data-months="Oct–Nov" data-literacy="54%"/>
+
+        <!-- KPK (Northwest) -->
+        <path class="province kpk" id="kpk"
+          d="M148,55 L155,75 L170,90 L190,95 L200,110 L195,130 L185,148 L170,158 L155,165 L140,180 L128,175 L118,160 L110,140 L115,118 L120,98 L132,78 L138,60 Z"
+          onclick="showProvince('kpk')"
+          data-name="Khyber Pakhtunkhwa" data-urdu="خیبر پختونخوا" data-villages="20" data-months="Jun–Jul" data-literacy="52%"/>
+
+        <!-- Punjab (Center) -->
+        <path class="province punjab" id="punjab"
+          d="M185,148 L195,130 L200,110 L210,85 L230,90 L255,80 L280,85 L305,75 L298,90 L305,105 L320,115 L335,130 L340,150 L330,175 L315,195 L295,210 L270,225 L250,240 L235,255 L220,245 L205,235 L190,220 L175,205 L162,188 L155,175 L155,165 L170,158 L185,148 Z"
+          onclick="showProvince('punjab')"
+          data-name="Punjab" data-urdu="پنجاب" data-villages="30" data-months="Jan–Mar" data-literacy="63%"/>
+
+        <!-- Sindh (South) -->
+        <path class="province sindh" id="sindh"
+          d="M205,235 L220,245 L235,255 L250,240 L270,225 L285,240 L295,265 L300,290 L290,315 L275,330 L260,345 L245,360 L228,375 L215,390 L200,405 L185,395 L175,380 L168,360 L162,340 L158,315 L160,290 L162,265 L168,248 L178,238 Z"
+          onclick="showProvince('sindh')"
+          data-name="Sindh" data-urdu="سندھ" data-villages="20" data-months="Apr–May" data-literacy="57%"/>
+
+        <!-- Balochistan (West/Large) -->
+        <path class="province baloch" id="baloch"
+          d="M118,160 L128,175 L140,180 L155,175 L155,165 L162,188 L168,248 L162,265 L160,290 L158,315 L162,340 L155,360 L140,375 L122,385 L105,390 L88,380 L72,365 L60,345 L52,320 L48,295 L50,268 L55,240 L58,212 L65,188 L72,168 L82,152 L95,142 L108,148 Z"
+          onclick="showProvince('baloch')"
+          data-name="Balochistan" data-urdu="بلوچستان" data-villages="20" data-months="Aug–Sep" data-literacy="44%"/>
+
+        <!-- Coastline Balochistan -->
+        <path class="province baloch" style="fill:#050d07"
+          d="M105,390 L122,385 L140,375 L155,360 L168,360 L175,380 L185,395 L175,410 L160,420 L140,425 L118,420 L100,410 L88,398 Z"
+          onclick="showProvince('baloch')"/>
+
+        <!-- TARGET PINS -->
+        <!-- Attock -->
+        <g class="pin-group" onclick="showPin('Attock','Punjab — Weekend 1 & 2','Closest to Islamabad. First drive starts here.','2 villages','Jan 2027','#4ade80')">
+          <circle class="pin-pulse" cx="230" cy="148" r="14" fill="#4ade80" opacity="0.15"/>
+          <circle class="pin-circle" cx="230" cy="148" r="7" fill="#4ade80" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="230" cy="148" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Muzaffargarh -->
+        <g class="pin-group" onclick="showPin('Muzaffargarh','Punjab — Weekend 3–6','Flood affected area. Literacy rate very low.','8 villages','Jan–Feb 2027','#4ade80')">
+          <circle class="pin-pulse" cx="220" cy="200" r="14" fill="#4ade80" opacity="0.15" style="animation-delay:0.4s"/>
+          <circle class="pin-circle" cx="220" cy="200" r="7" fill="#4ade80" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="220" cy="200" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- DG Khan -->
+        <g class="pin-group" onclick="showPin('Dera Ghazi Khan','Punjab — Weekend 7–12','Most underserved Punjab district. Female literacy 38%.','12 villages','Feb–Mar 2027','#4ade80')">
+          <circle class="pin-pulse" cx="200" cy="225" r="16" fill="#4ade80" opacity="0.2" style="animation-delay:0.8s"/>
+          <circle class="pin-circle" cx="200" cy="225" r="8" fill="#4ade80" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="200" cy="225" r="3.5" fill="#060f0a"/>
+        </g>
+
+        <!-- Rajanpur -->
+        <g class="pin-group" onclick="showPin('Rajanpur','Punjab — Weekend 13–17','Most backward district in Punjab. Kacha area.','10 villages','Mar 2027','#4ade80')">
+          <circle class="pin-pulse" cx="190" cy="248" r="14" fill="#4ade80" opacity="0.15" style="animation-delay:1.2s"/>
+          <circle class="pin-circle" cx="190" cy="248" r="7" fill="#4ade80" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="190" cy="248" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Jacobabad -->
+        <g class="pin-group" onclick="showPin('Jacobabad','Sindh — Weekend 18–21','Hottest city in Pakistan. School dropout rate 60%+.','8 villages','Apr 2027','#22c55e')">
+          <circle class="pin-pulse" cx="172" cy="282" r="14" fill="#22c55e" opacity="0.15" style="animation-delay:0.3s"/>
+          <circle class="pin-circle" cx="172" cy="282" r="7" fill="#22c55e" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="172" cy="282" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Kashmore -->
+        <g class="pin-group" onclick="showPin('Kashmore','Sindh — Weekend 22–25','Sindh ka forgotten district. Very few schools.','8 villages','Apr–May 2027','#22c55e')">
+          <circle class="pin-pulse" cx="180" cy="308" r="14" fill="#22c55e" opacity="0.15" style="animation-delay:0.7s"/>
+          <circle class="pin-circle" cx="180" cy="308" r="7" fill="#22c55e" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="180" cy="308" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Tharparkar -->
+        <g class="pin-group" onclick="showPin('Tharparkar','Sindh — Weekend 26–27','Desert area. Hindu-Muslim mix. Education ki bhook hai.','4 villages','May 2027','#22c55e')">
+          <circle class="pin-pulse" cx="258" cy="340" r="14" fill="#22c55e" opacity="0.15" style="animation-delay:1.1s"/>
+          <circle class="pin-circle" cx="258" cy="340" r="7" fill="#22c55e" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="258" cy="340" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Tank -->
+        <g class="pin-group" onclick="showPin('Tank','KPK — Weekend 28–31','South KPK ka sabse neglected area.','8 villages','Jun 2027','#86efac')">
+          <circle class="pin-pulse" cx="148" cy="192" r="14" fill="#86efac" opacity="0.15" style="animation-delay:0.5s"/>
+          <circle class="pin-circle" cx="148" cy="192" r="7" fill="#86efac" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="148" cy="192" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Upper Dir -->
+        <g class="pin-group" onclick="showPin('Upper Dir','KPK — Weekend 32–35','Mountain area. Girls schools almost zero.','8 villages','Jun–Jul 2027','#86efac')">
+          <circle class="pin-pulse" cx="162" cy="132" r="14" fill="#86efac" opacity="0.15" style="animation-delay:0.9s"/>
+          <circle class="pin-circle" cx="162" cy="132" r="7" fill="#86efac" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="162" cy="132" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Chitral -->
+        <g class="pin-group" onclick="showPin('Chitral','KPK — Weekend 36–37','Isolated mountain district. Kalash community bhi yahan.','4 villages','Jul 2027','#86efac')">
+          <circle class="pin-pulse" cx="148" cy="100" r="14" fill="#86efac" opacity="0.15" style="animation-delay:1.3s"/>
+          <circle class="pin-circle" cx="148" cy="100" r="7" fill="#86efac" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="148" cy="100" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Loralai -->
+        <g class="pin-group" onclick="showPin('Loralai','Balochistan — Weekend 38–41','Eastern Balochistan. Relatively accessible.','8 villages','Aug 2027','#f87171')">
+          <circle class="pin-pulse" cx="108" cy="235" r="14" fill="#f87171" opacity="0.15" style="animation-delay:0.6s"/>
+          <circle class="pin-circle" cx="108" cy="235" r="7" fill="#f87171" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="108" cy="235" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Khuzdar -->
+        <g class="pin-group" onclick="showPin('Khuzdar','Balochistan — Weekend 42–45','Central Balochistan. Team ko pehle arrange karna hoga.','8 villages','Aug–Sep 2027','#f87171')">
+          <circle class="pin-pulse" cx="88" cy="295" r="14" fill="#f87171" opacity="0.15" style="animation-delay:1.0s"/>
+          <circle class="pin-circle" cx="88" cy="295" r="7" fill="#f87171" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="88" cy="295" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Turbat -->
+        <g class="pin-group" onclick="showPin('Turbat','Balochistan — Weekend 46–47','Makran coast. Pakistan ka door tareen area. Sabse challenging stop.','4 villages','Sep 2027','#f87171')">
+          <circle class="pin-pulse" cx="72" cy="355" r="16" fill="#f87171" opacity="0.2" style="animation-delay:1.4s"/>
+          <circle class="pin-circle" cx="72" cy="355" r="8" fill="#f87171" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="72" cy="355" r="3.5" fill="#060f0a"/>
+        </g>
+
+        <!-- Neelum Valley -->
+        <g class="pin-group" onclick="showPin('Neelum Valley','AJK — Weekend 48–50','LOC ke qareeb. Isolated communities. Beautiful lekin forgotten.','6 villages','Oct 2027','#60a5fa')">
+          <circle class="pin-pulse" cx="330" cy="98" r="14" fill="#60a5fa" opacity="0.15" style="animation-delay:0.2s"/>
+          <circle class="pin-circle" cx="330" cy="98" r="7" fill="#60a5fa" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="330" cy="98" r="3" fill="#060f0a"/>
+        </g>
+
+        <!-- Gilgit -->
+        <g class="pin-group" onclick="showPin('Gilgit-Baltistan','GB — Weekend 51–52','Saal ka aakhri drive. Mountain villages. Thanda mausam. In bachon ka intezaar tha.','8 villages','Nov 2027','#a78bfa')">
+          <circle class="pin-pulse" cx="240" cy="45" r="16" fill="#a78bfa" opacity="0.2" style="animation-delay:1.6s"/>
+          <circle class="pin-circle" cx="240" cy="45" r="8" fill="#a78bfa" stroke="#060f0a" stroke-width="1.5"/>
+          <circle cx="240" cy="45" r="3.5" fill="#060f0a"/>
+        </g>
+
+        <!-- Province labels -->
+        <text x="240" y="65" text-anchor="middle" fill="rgba(167,139,250,0.5)" font-family="Plus Jakarta Sans" font-size="9" letter-spacing="1" font-weight="600">GILGIT-BALTISTAN</text>
+        <text x="155" y="140" text-anchor="middle" fill="rgba(134,239,172,0.5)" font-family="Plus Jakarta Sans" font-size="8" letter-spacing="1" font-weight="600">KPK</text>
+        <text x="255" y="175" text-anchor="middle" fill="rgba(74,222,128,0.5)" font-family="Plus Jakarta Sans" font-size="9" letter-spacing="1" font-weight="600">PUNJAB</text>
+        <text x="230" y="310" text-anchor="middle" fill="rgba(34,197,94,0.5)" font-family="Plus Jakarta Sans" font-size="9" letter-spacing="1" font-weight="600">SINDH</text>
+        <text x="95" y="270" text-anchor="middle" fill="rgba(248,113,113,0.45)" font-family="Plus Jakarta Sans" font-size="8" letter-spacing="1" font-weight="600">BALOCHISTAN</text>
+        <text x="320" y="100" text-anchor="middle" fill="rgba(96,165,250,0.5)" font-family="Plus Jakarta Sans" font-size="7" letter-spacing="0.5" font-weight="600">AJK</text>
+
+        <!-- Islamabad star -->
+        <polygon points="252,142 254,147 259,147 255,150 257,155 252,152 247,155 249,150 245,147 250,147" fill="#FFD600" opacity="0.9"/>
+        <text x="262" y="147" fill="rgba(255,214,0,0.6)" font-family="Plus Jakarta Sans" font-size="8" font-weight="600">ISB</text>
+      </svg>
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="detail-panel" id="detailPanel">
+      <div class="detail-province" id="dpProvince">Punjab</div>
+      <div class="detail-title" id="dpTitle">Dera Ghazi Khan</div>
+      <div class="detail-urdu" id="dpUrdu">ڈیرہ غازی خان</div>
+      <div class="detail-stats">
+        <div class="detail-stat">
+          <div class="detail-stat-num" id="dpVillages">12</div>
+          <div class="detail-stat-label">Villages</div>
+        </div>
+        <div class="detail-stat">
+          <div class="detail-stat-num" id="dpMonth">Feb–Mar</div>
+          <div class="detail-stat-label">Schedule</div>
+        </div>
+      </div>
+      <div class="detail-desc" id="dpDesc">Most underserved Punjab district. Female literacy only 38%. ILMISTAN ki yahan sabse zyada zaroorat hai.</div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="phase-card active" onclick="togglePhase(this,'punjab')">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:#4ade80"></div>
+        <div>
+          <div class="phase-name">Punjab</div>
+          <div class="phase-months">Jan — Mar · 30 Villages</div>
+        </div>
+        <div class="phase-arrow">▶</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-content">
+          <div class="target-area">
+            <div class="target-icon">🏘️</div>
+            <div>
+              <div class="target-name">Attock</div>
+              <div class="target-detail">Islamabad se qareeb. Pehla drive.</div>
+            </div>
+            <div class="target-villages">2 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">🌊</div>
+            <div>
+              <div class="target-name">Muzaffargarh</div>
+              <div class="target-detail">Flood affected. Literacy bahut kam.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">⚠️</div>
+            <div>
+              <div class="target-name">Dera Ghazi Khan</div>
+              <div class="target-detail">Female literacy 38%. Most neglected.</div>
+            </div>
+            <div class="target-villages">12 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">🌾</div>
+            <div>
+              <div class="target-name">Rajanpur</div>
+              <div class="target-detail">Punjab ka sab se pichhra. Kacha area.</div>
+            </div>
+            <div class="target-villages">10 villages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePhase(this,'sindh')">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:#22c55e"></div>
+        <div>
+          <div class="phase-name">Sindh</div>
+          <div class="phase-months">Apr — May · 20 Villages</div>
+        </div>
+        <div class="phase-arrow">▶</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-content">
+          <div class="target-area">
+            <div class="target-icon">🌡️</div>
+            <div>
+              <div class="target-name">Jacobabad</div>
+              <div class="target-detail">Dropout rate 60%+. Hottest city.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">🏚️</div>
+            <div>
+              <div class="target-name">Kashmore</div>
+              <div class="target-detail">Sindh ka forgotten district.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">🏜️</div>
+            <div>
+              <div class="target-name">Tharparkar</div>
+              <div class="target-detail">Desert. Hindu-Muslim community. Ilm ki bhook.</div>
+            </div>
+            <div class="target-villages">4 villages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePhase(this,'kpk')">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:#86efac"></div>
+        <div>
+          <div class="phase-name">KPK</div>
+          <div class="phase-months">Jun — Jul · 20 Villages</div>
+        </div>
+        <div class="phase-arrow">▶</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-content">
+          <div class="target-area">
+            <div class="target-icon">🏔️</div>
+            <div>
+              <div class="target-name">Tank</div>
+              <div class="target-detail">South KPK. Most neglected area.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">⛰️</div>
+            <div>
+              <div class="target-name">Upper Dir</div>
+              <div class="target-detail">Girls schools almost zero. Mushkil raasta.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">🌿</div>
+            <div>
+              <div class="target-name">Chitral</div>
+              <div class="target-detail">Isolated. Kalash community yahan hai.</div>
+            </div>
+            <div class="target-villages">4 villages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePhase(this,'baloch')">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:#f87171"></div>
+        <div>
+          <div class="phase-name">Balochistan</div>
+          <div class="phase-months">Aug — Sep · 20 Villages</div>
+        </div>
+        <div class="phase-arrow">▶</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-content">
+          <div class="target-area">
+            <div class="target-icon">🗺️</div>
+            <div>
+              <div class="target-name">Loralai</div>
+              <div class="target-detail">Eastern Balochistan. Nisbatan accessible.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">🌵</div>
+            <div>
+              <div class="target-name">Khuzdar</div>
+              <div class="target-detail">Central Balochistan. Literacy 44%.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">🌊</div>
+            <div>
+              <div class="target-name">Turbat</div>
+              <div class="target-detail">Makran coast. Pakistan ka door tareen area.</div>
+            </div>
+            <div class="target-villages">4 villages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePhase(this,'ajkgb')">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:linear-gradient(135deg,#60a5fa,#a78bfa);border-radius:50%"></div>
+        <div>
+          <div class="phase-name">AJK & GB</div>
+          <div class="phase-months">Oct — Nov · 14 Villages</div>
+        </div>
+        <div class="phase-arrow">▶</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-content">
+          <div class="target-area">
+            <div class="target-icon">🏔️</div>
+            <div>
+              <div class="target-name">Neelum Valley</div>
+              <div class="target-detail">LOC ke qareeb. Isolated. Forgotten communities.</div>
+            </div>
+            <div class="target-villages">6 villages</div>
+          </div>
+          <div class="target-area">
+            <div class="target-icon">❄️</div>
+            <div>
+              <div class="target-name">Gilgit-Baltistan</div>
+              <div class="target-detail">Saal ka aakhri drive. Mountain villages. In bachon ka intezaar tha.</div>
+            </div>
+            <div class="target-villages">8 villages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-section">
+  <div class="timeline-inner">
+    <div class="section-eyebrow">2027 Schedule</div>
+    <h2 class="section-title">52 Weekends. <em>One Mission.</em></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color:#4ade80;color:#4ade80">🏡</div>
+        <div class="timeline-period">Jan — Mar</div>
+        <div class="timeline-province">Punjab</div>
+        <div class="timeline-villages"><strong>30</strong> villages · 4 districts</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color:#22c55e;color:#22c55e">🌊</div>
+        <div class="timeline-period">Apr — May</div>
+        <div class="timeline-province">Sindh</div>
+        <div class="timeline-villages"><strong>20</strong> villages · 3 districts</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color:#86efac;color:#86efac">⛰️</div>
+        <div class="timeline-period">Jun — Jul</div>
+        <div class="timeline-province">KPK</div>
+        <div class="timeline-villages"><strong>20</strong> villages · 3 districts</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color:#f87171;color:#f87171">🌵</div>
+        <div class="timeline-period">Aug — Sep</div>
+        <div class="timeline-province">Balochistan</div>
+        <div class="timeline-villages"><strong>20</strong> villages · 3 districts</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color:#a78bfa;color:#a78bfa">❄️</div>
+        <div class="timeline-period">Oct — Nov</div>
+        <div class="timeline-province">AJK & GB</div>
+        <div class="timeline-villages"><strong>14</strong> villages · 2 regions</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<div class="mission-section">
+  <div class="mission-inner">
+    <div class="section-eyebrow" style="text-align:center">Our Promise</div>
+    <div class="mission-quote">"Koi bachcha sirf isliye nahi rahega <span>jahil</span> ke uske gaon tak raasta nahi tha."</div>
+    <div class="mission-urdu">علم ہر گھر تک — ہر بچے کا حق</div>
+    <p class="mission-sub">ILMISTAN National Drive sirf ek event nahi hai. Ye ek qaul hai. Har weekend. Har village. Har bachcha. Koi excuse nahi. Koi skip nahi.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="logo">Ilm<span>istan</span></div>
+    <div class="footer-tagline">National Drive 2027 · علم ہر گھر تک</div>
+  </div>
+  <div class="footer-right">52 weekends · 104 villages · 5 provinces · 1 mission</div>
+</footer>
+
+<script>
+// Province click
+function showProvince(id) {
+  const data = {
+    punjab: {name:'Punjab',urdu:'پنجاب',villages:'30',month:'Jan–Mar',literacy:'63%',desc:'Pakistan ka sabse bada province. ILMISTAN Drive January mein yahan se shuru hogi. DG Khan, Muzaffargarh, Rajanpur — ye Punjab ke forgotten districts hain.'},
+    sindh: {name:'Sindh',urdu:'سندھ',villages:'20',month:'Apr–May',literacy:'57%',desc:'Garmi aane se pehle Sindh cover karna zaroori hai. Jacobabad, Kashmore, Tharparkar — yahan ke bachche resources se mehroom hain.'},
+    kpk: {name:'Khyber Pakhtunkhwa',urdu:'خیبر پختونخوا',villages:'20',month:'Jun–Jul',literacy:'52%',desc:'Mountain areas mein education ka bohot bura haal hai especially girls ke liye. Chitral, Upper Dir, Tank — yahan ILMISTAN ki awaz pahunche gi.'},
+    baloch: {name:'Balochistan',urdu:'بلوچستان',villages:'20',month:'Aug–Sep',literacy:'44%',desc:'Pakistan ka sabse bada aur sabse neglected province. Literacy sirf 44%. Loralai, Khuzdar, Turbat — ILMISTAN Drive ki sabse mushkil aur sabse important phase.'},
+    ajk: {name:'Azad Kashmir',urdu:'آزاد کشمیر',villages:'6',month:'Oct–Nov',literacy:'54%',desc:'LOC ke qareeb isolated communities. Neelum Valley ke bachche aaj bhi quality education se mehroom hain.'},
+    gb: {name:'Gilgit-Baltistan',urdu:'گلگت بلتستان',villages:'14',month:'Oct–Nov',literacy:'46%',desc:'Saal ka aakhri phase. Mountain villages mein thanda mausam hoga lekin in bachon ka intezaar ILMISTAN ko tha. Saal ka sabse emotional drive.'}
+  };
+  const d = data[id];
+  if(!d) return;
+  document.getElementById('dpProvince').textContent = d.name;
+  document.getElementById('dpTitle').textContent = d.name;
+  document.getElementById('dpUrdu').textContent = d.urdu;
+  document.getElementById('dpVillages').textContent = d.villages;
+  document.getElementById('dpMonth').textContent = d.month;
+  document.getElementById('dpDesc').textContent = d.desc;
+  document.getElementById('detailPanel').classList.add('visible');
+  // highlight province
+  document.querySelectorAll('.province').forEach(p => {
+    p.className = p.className.replace(/active-\w+/,'').trim();
+  });
+  document.querySelectorAll('.province.'+id).forEach(p => {
+    p.classList.add('active-'+id);
+  });
+}
+
+// Pin click
+function showPin(title, province, desc, villages, month, color) {
+  document.getElementById('dpProvince').textContent = province;
+  document.getElementById('dpTitle').textContent = title;
+  document.getElementById('dpUrdu').textContent = getUrdu(title);
+  document.getElementById('dpVillages').textContent = villages.replace(' villages','');
+  document.getElementById('dpMonth').textContent = month;
+  document.getElementById('dpDesc').textContent = desc;
+  document.getElementById('detailPanel').classList.add('visible');
+  document.getElementById('detailPanel').style.borderColor = color+'66';
+}
+
+function getUrdu(name) {
+  const u = {
+    'Attock':'اٹک','Muzaffargarh':'مظفرگڑھ','Dera Ghazi Khan':'ڈیرہ غازی خان',
+    'Rajanpur':'راجن پور','Jacobabad':'جیکب آباد','Kashmore':'کشمور',
+    'Tharparkar':'تھرپارکر','Tank':'ٹانک','Upper Dir':'اپر دیر',
+    'Chitral':'چترال','Loralai':'لورالائی','Khuzdar':'خضدار',
+    'Turbat':'تربت','Neelum Valley':'نیلم ویلی','Gilgit-Baltistan':'گلگت بلتستان'
+  };
+  return u[name] || name;
+}
+
+// Phase accordion
+function togglePhase(card, province) {
+  const wasActive = card.classList.contains('active');
+  document.querySelectorAll('.phase-card').forEach(c => c.classList.remove('active'));
+  if(!wasActive) card.classList.add('active');
+  if(!wasActive && province !== 'ajkgb') showProvince(province);
+  else if(!wasActive && province === 'ajkgb') showProvince('ajk');
+}
+
+// Close detail on outside click
+document.querySelector('.map-svg-wrap').addEventListener('click', function(e) {
+  if(e.target.tagName === 'svg' || e.target.classList.contains('pakistan-map')) {
+    document.getElementById('detailPanel').classList.remove('visible');
+    document.querySelectorAll('.province').forEach(p => {
+      p.className = p.className.replace(/active-\w+/,'').trim();
+    });
+  }
+});
+</script>
+</body>
+</html>

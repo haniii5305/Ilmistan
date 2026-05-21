@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Volunteer with Ilmistan – Shape Pakistan's Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060f0a;
+  --bg2:#081209;
+  --surface:#0e1f12;
+  --surface2:#122818;
+  --gold:#4ade80;
+  --gold2:#86efac;
+  --teal:#22c55e;
+  --teal2:#bbf7d0;
+  --white:#edf7f0;
+  --muted:#7aa882;
+  --border:rgba(74,222,128,0.09);
+  --red:#f87171;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:rgba(6,15,10,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  color:var(--white);letter-spacing:-0.5px;
+  text-decoration:none;
+}
+.logo span{color:var(--gold)}
+.logo sub{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:11px;color:var(--muted);
+  font-style:normal;vertical-align:middle;margin-right:6px;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:13px;font-weight:500;letter-spacing:0.3px;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:var(--gold);color:#060f0a;
+  padding:10px 24px;border-radius:4px;
+  font-size:13px;font-weight:700;text-decoration:none;
+  transition:background .2s,transform .1s;
+  letter-spacing:0.3px;
+}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 48px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 40%, rgba(34,197,94,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 20% 60%, rgba(74,222,128,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(14,31,18,0.9) 0%, transparent 70%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-content{position:relative;max-width:680px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(74,222,128,0.35);
+  background:rgba(74,222,128,0.07);
+  color:var(--gold);
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;
+  padding:7px 18px;border-radius:2px;margin-bottom:32px;
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.7)}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,7vw,96px);
+  font-weight:700;line-height:0.95;
+  letter-spacing:-3px;
+  margin-bottom:8px;
+}
+.hero h1 .line2{color:var(--gold);font-style:italic}
+.hero-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:18px;color:var(--muted);
+  margin:16px 0 28px;direction:rtl;
+}
+.hero-desc{
+  font-size:16px;color:var(--muted);line-height:1.75;
+  max-width:520px;margin-bottom:44px;font-weight:300;
+}
+.hero-desc strong{color:var(--teal);font-weight:600}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--gold);color:#060f0a;
+  padding:15px 36px;border-radius:4px;
+  font-size:14px;font-weight:700;text-decoration:none;
+  letter-spacing:0.5px;
+  transition:all .2s;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(74,222,128,0.3)}
+.btn-secondary{
+  border:1px solid var(--border);color:var(--white);
+  padding:15px 36px;border-radius:4px;
+  font-size:14px;font-weight:500;text-decoration:none;
+  transition:all .2s;background:transparent;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.25);background:var(--surface)}
+
+/* hero visual */
+.hero-visual{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:45%;max-width:580px;
+  display:flex;flex-direction:column;gap:12px;padding:40px;
+  pointer-events:none;
+}
+.hero-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;padding:20px 24px;
+  display:flex;align-items:center;gap:16px;
+  animation:floatUp 0.8s ease forwards;
+  opacity:0;transform:translateY(20px);
+}
+.hero-card:nth-child(1){animation-delay:0.2s}
+.hero-card:nth-child(2){animation-delay:0.5s;margin-left:32px}
+.hero-card:nth-child(3){animation-delay:0.8s;margin-left:16px}
+@keyframes floatUp{to{opacity:1;transform:translateY(0)}}
+.hc-icon{
+  width:44px;height:44px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.hc-icon.g{background:rgba(34,197,94,0.12);color:var(--teal)}
+.hc-icon.y{background:rgba(74,222,128,0.12);color:var(--gold)}
+.hc-icon.r{background:rgba(248,113,113,0.12);color:var(--red)}
+.hc-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:2px}
+.hc-sub{font-size:12px;color:var(--muted)}
+.hc-badge{
+  margin-left:auto;
+  background:rgba(34,197,94,0.15);color:var(--teal);
+  font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;
+}
+.hc-badge.y{background:rgba(74,222,128,0.15);color:var(--gold)}
+
+/* ── STATS ── */
+.stats{
+  padding:60px 48px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.stats-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat-item{
+  text-align:center;padding:20px 32px;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:700;line-height:1;
+  color:var(--gold);margin-bottom:6px;
+}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:500}
+.stat-sub{font-size:11px;color:rgba(136,146,164,0.6);margin-top:2px}
+
+/* ── SECTION COMMON ── */
+.section{padding:100px 48px}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4vw,52px);
+  font-weight:700;line-height:1.1;letter-spacing:-1px;
+  margin-bottom:16px;
+}
+.section-title em{color:var(--teal);font-style:italic}
+.section-desc{color:var(--muted);font-size:15px;max-width:560px;line-height:1.8;margin-bottom:56px}
+
+/* ── ROLE CARDS ── */
+.roles-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:16px;
+}
+.role-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;padding:32px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+  cursor:pointer;
+}
+.role-card:hover{border-color:rgba(74,222,128,0.3);transform:translateY(-4px)}
+.role-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.role-card:hover::before{transform:scaleX(1)}
+.role-icon{font-size:36px;margin-bottom:20px}
+.role-type{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal);font-weight:700;margin-bottom:8px;
+}
+.role-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;margin-bottom:8px;
+}
+.role-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:13px;color:var(--muted);margin-bottom:14px;direction:rtl;
+}
+.role-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.role-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-size:11px;padding:4px 12px;border-radius:20px;
+  background:rgba(255,255,255,0.05);color:var(--muted);
+  border:1px solid var(--border);font-weight:500;
+}
+
+/* ── IMPACT SECTION ── */
+.impact-section{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.steps{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;
+  margin-top:16px;
+}
+.step{
+  padding:40px 32px;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.step:last-child{border-right:none}
+.step-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;font-weight:700;line-height:1;
+  color:rgba(232,184,75,0.12);
+  position:absolute;top:24px;right:24px;
+  pointer-events:none;
+}
+.step-icon{
+  width:52px;height:52px;border-radius:8px;
+  background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:20px;
+}
+.step-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── PERKS ── */
+.perks-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.perk{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:32px;
+  display:flex;gap:20px;align-items:flex-start;
+  transition:border-color .2s;
+}
+.perk:hover{border-color:rgba(34,197,94,0.25)}
+.perk.wide{grid-column:span 2}
+.perk-icon{
+  width:48px;height:48px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.perk-icon.teal{background:rgba(34,197,94,0.10);border:1px solid rgba(34,197,94,0.18)}
+.perk-icon.gold{background:rgba(74,222,128,0.10);border:1px solid rgba(74,222,128,0.18)}
+.perk-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.perk-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── TESTIMONIALS ── */
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0}
+.testi{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:28px;
+}
+.testi-stars{color:var(--gold);font-size:13px;margin-bottom:14px;letter-spacing:2px}
+.testi-text{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:#060f0a;flex-shrink:0;
+}
+.testi-name{font-size:13px;font-weight:700}
+.testi-meta{font-size:11px;color:var(--muted)}
+
+/* ── CTA ── */
+.cta-section{
+  padding:120px 48px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(34,197,94,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(74,222,128,0.05) 0%, transparent 60%);
+}
+.cta-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,68px);
+  font-weight:700;letter-spacing:-2px;line-height:1.05;
+  position:relative;margin-bottom:20px;
+}
+.cta-section h2 span{color:var(--gold)}
+.cta-section p{
+  font-size:16px;color:var(--muted);max-width:500px;
+  margin:0 auto 48px;line-height:1.8;position:relative;
+}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ── REGISTRATION FORM ── */
+.register-section{
+  background:var(--surface2);
+  border-top:1px solid var(--border);
+  padding:80px 48px;
+}
+.register-inner{max-width:760px;margin:0 auto;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full{grid-column:span 2}
+.form-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase}
+.form-input,.form-select,.form-textarea{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;padding:14px 18px;
+  color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+  outline:none;transition:border-color .2s;width:100%;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(74,222,128,0.5)}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(136,146,164,0.5)}
+.form-select option{background:var(--surface2)}
+.form-textarea{resize:vertical;min-height:100px;line-height:1.6}
+
+/* availability checkboxes */
+.checkbox-group{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;
+}
+.checkbox-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;padding:12px 16px;cursor:pointer;
+  transition:border-color .2s;
+}
+.checkbox-item:hover{border-color:rgba(74,222,128,0.3)}
+.checkbox-item input[type=checkbox]{
+  width:16px;height:16px;accent-color:var(--teal);cursor:pointer;flex-shrink:0;
+}
+.checkbox-item label{font-size:13px;color:var(--muted);cursor:pointer;font-weight:500}
+
+/* radio groups */
+.radio-group{display:flex;flex-wrap:wrap;gap:10px;}
+.radio-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;padding:12px 18px;cursor:pointer;
+  transition:border-color .2s;
+}
+.radio-item:hover{border-color:rgba(74,222,128,0.3)}
+.radio-item input[type=radio]{accent-color:var(--teal);width:15px;height:15px;cursor:pointer}
+.radio-item label{font-size:13px;color:var(--muted);cursor:pointer;font-weight:500}
+
+.form-divider{
+  border:none;border-top:1px solid var(--border);
+  margin:32px 0;
+}
+.form-section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;margin-bottom:20px;
+  color:var(--white);
+}
+.form-section-title span{color:var(--gold);font-style:italic}
+
+.submit-btn{
+  width:100%;padding:16px;
+  background:var(--gold);color:#060f0a;
+  border:none;border-radius:4px;
+  font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.5px;
+  transition:all .2s;margin-top:8px;
+}
+.submit-btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(74,222,128,0.3)}
+
+/* privacy note */
+.privacy-note{
+  text-align:center;font-size:12px;color:var(--muted);
+  margin-top:16px;line-height:1.7;
+}
+.privacy-note a{color:var(--teal);text-decoration:none}
+.privacy-note a:hover{text-decoration:underline}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:60px 48px 32px;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  margin-bottom:48px;
+}
+.footer-brand .logo{font-size:28px;display:inline-block;margin-bottom:14px}
+.footer-desc{font-size:13px;color:var(--muted);line-height:1.8;max-width:260px}
+.footer-col h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:rgba(136,146,164,0.7);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-size:12px;color:rgba(136,146,164,0.5)}
+.footer-fbise{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;color:var(--teal);
+  border:1px solid rgba(34,197,94,0.2);
+  padding:6px 16px;border-radius:2px;letter-spacing:1px;
+}
+
+/* success overlay */
+.success-overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(6,15,10,0.97);
+  align-items:center;justify-content:center;flex-direction:column;gap:24px;
+  text-align:center;padding:48px;
+}
+.success-overlay.show{display:flex}
+.success-icon{font-size:64px;animation:bounce 0.6s ease}
+@keyframes bounce{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.success-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-2px;
+}
+.success-title span{color:var(--gold);font-style:italic}
+.success-sub{font-size:15px;color:var(--muted);max-width:440px;line-height:1.8}
+.success-close{
+  margin-top:8px;
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);padding:12px 32px;border-radius:4px;
+  font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;
+  transition:all .2s;
+}
+.success-close:hover{border-color:rgba(74,222,128,0.3);color:var(--white)}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{padding:100px 24px 60px;min-height:auto}
+  .hero-visual{display:none}
+  .hero-content{max-width:100%}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-item:last-child,.stat-item:nth-child(2){border-bottom:none}
+  .section{padding:64px 24px}
+  .perks-grid{grid-template-columns:1fr}
+  .perk.wide{grid-column:span 1}
+  .testimonials{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:32px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-right:none;border-bottom:1px solid var(--border)}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:span 1}
+  .cta-section,.register-section{padding:64px 24px}
+  footer{padding:48px 24px 24px}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
+  .checkbox-group{grid-template-columns:1fr 1fr}
+}
+
+/* entrance animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp 0.7s ease forwards;opacity:0}
+.hero-content>*:nth-child(1){animation-delay:.1s}
+.hero-content>*:nth-child(2){animation-delay:.25s}
+.hero-content>*:nth-child(3){animation-delay:.35s}
+.hero-content>*:nth-child(4){animation-delay:.45s}
+.hero-content>*:nth-child(5){animation-delay:.55s}
+
+.nav-links a.active{color:var(--white);border-bottom:2px solid var(--gold);padding-bottom:2px}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--muted);
+  font-size:18px;padding:6px 12px;border-radius:4px;cursor:pointer}
+@media(max-width:768px){
+  nav{flex-wrap:wrap;padding:14px 20px;gap:10px}
+  .nav-toggle{display:block}
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;background:var(--surface);
+    border:1px solid var(--border);border-radius:8px;padding:8px 0;order:3}
+  .nav-links.open{display:flex}
+  .nav-links li a{padding:12px 20px;display:block;border-bottom:1px solid var(--border)}
+  .nav-links li:last-child a{border-bottom:none}
+  .nav-cta{font-size:12px;padding:8px 16px}
+  .logo{font-size:20px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">✦</div>
+  <div class="success-title">Shukria,<br><span>Volunteer!</span></div>
+  <p class="success-sub">Thank you for stepping forward. Our team will review your application and reach out within 48 hours via WhatsApp or email.</p>
+  <button class="success-close" onclick="document.getElementById('successOverlay').classList.remove('show')">Back to Page ←</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo" style="text-decoration:none">Ilm<span>istan</span> <sub>علم</sub></a>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="drive.html">National Drive</a></li>
+    <li><a href="volunteer.html" class="active">Volunteer</a></li>
+    <li><a href="index.html#programs">Programs</a></li>
+    <li><a href="index.html#enroll">Enroll</a></li>
+  </ul>
+  <a href="index.html#enroll" class="nav-cta">Apply Now →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌟 Open Volunteer Positions · Nationwide</div>
+    <h1>
+      Teach.<br>
+      <span class="line2">Transform.</span>
+    </h1>
+    <div class="hero-urdu">علم بانٹنا — سب سے بڑی نیکی ہے</div>
+    <p class="hero-desc">
+      Join Ilmistan's mission to make quality education accessible to every Pakistani child — from remote villages to overseas families.
+      Your expertise, <strong>even a few hours a week</strong>, can change a student's entire future.
+    </p>
+    <div class="hero-actions">
+      <a href="#register" class="btn-primary">Apply to Volunteer ✦</a>
+      <a href="#roles" class="btn-secondary">Explore Roles →</a>
+    </div>
+  </div>
+
+  <!-- Floating cards -->
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hc-icon g">🧑‍🏫</div>
+      <div>
+        <div class="hc-title">New Volunteer Joined</div>
+        <div class="hc-sub">Mathematics Teacher · Lahore, Pakistan</div>
+      </div>
+      <span class="hc-badge">Today</span>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon y">🌍</div>
+      <div>
+        <div class="hc-title">Volunteers Worldwide</div>
+        <div class="hc-sub">320+ educators across 18 countries</div>
+      </div>
+      <span class="hc-badge y">Active</span>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon g">📚</div>
+      <div>
+        <div class="hc-title">Sessions Delivered</div>
+        <div class="hc-sub">12,000+ volunteer teaching hours this year</div>
+      </div>
+      <span class="hc-badge">Growing</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">320<span style="font-size:32px;color:var(--teal)">+</span></div>
+      <div class="stat-label">Active Volunteers</div>
+      <div class="stat-sub">Across Pakistan & Diaspora</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Countries Represented</div>
+      <div class="stat-sub">UK, UAE, USA & more</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12k<span style="font-size:32px;color:var(--teal)">+</span></div>
+      <div class="stat-label">Teaching Hours</div>
+      <div class="stat-sub">Delivered this academic year</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Cost to Volunteer</div>
+      <div class="stat-sub">100% Free — Just Give Time</div>
+    </div>
+  </div>
+</div>
+
+<!-- VOLUNTEER ROLES -->
+<section class="section" id="roles">
+  <div class="container">
+    <div class="section-eyebrow">Open Positions</div>
+    <h2 class="section-title">Find Your <em>Role</em></h2>
+    <p class="section-desc">Whether you are a teacher, professional, student, or simply passionate about education — there is a place for you at Ilmistan.</p>
+    <div class="roles-grid">
+
+      <div class="role-card">
+        <div class="role-icon">🧑‍🏫</div>
+        <div class="role-type">Teaching</div>
+        <div class="role-title">Subject Teacher</div>
+        <div class="role-urdu">مضمون کے استاد</div>
+        <p class="role-desc">Teach live or recorded lessons for Matric and Intermediate students. Share your subject expertise in Maths, Physics, Chemistry, Biology, English, Urdu, or any other subject.</p>
+        <div class="role-tags">
+          <span class="tag">Live Sessions</span>
+          <span class="tag">2–4 hrs/week</span>
+          <span class="tag">Any Location</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-icon">🤖</div>
+        <div class="role-type">Technology</div>
+        <div class="role-title">AI Tutor Trainer</div>
+        <div class="role-urdu">اے آئی تربیت کار</div>
+        <p class="role-desc">Help train and improve Ilmistan's AI tutoring system by reviewing question-answer pairs, flagging errors, and improving explanations for Pakistani curriculum topics.</p>
+        <div class="role-tags">
+          <span class="tag">Remote</span>
+          <span class="tag">Flexible Hours</span>
+          <span class="tag">Tech Savvy</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-icon">✍️</div>
+        <div class="role-type">Content</div>
+        <div class="role-title">Content Creator</div>
+        <div class="role-urdu">مواد تخلیق کار</div>
+        <p class="role-desc">Write study notes, create practice MCQs, design worksheets, or develop video scripts aligned with the FBISE curriculum from Grade 1 through Intermediate.</p>
+        <div class="role-tags">
+          <span class="tag">Writing</span>
+          <span class="tag">FBISE Curriculum</span>
+          <span class="tag">Own Pace</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-icon">🧭</div>
+        <div class="role-type">Mentorship</div>
+        <div class="role-title">Career Mentor</div>
+        <div class="role-urdu">کیریئر رہنما</div>
+        <p class="role-desc">Guide students through university admissions, career paths, MDCAT/ECAT preparation, and scholarship applications. Share your professional journey to inspire the next generation.</p>
+        <div class="role-tags">
+          <span class="tag">1-on-1 Sessions</span>
+          <span class="tag">Monthly</span>
+          <span class="tag">Professionals</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-icon">📣</div>
+        <div class="role-type">Outreach</div>
+        <div class="role-title">Community Ambassador</div>
+        <div class="role-urdu">کمیونٹی سفیر</div>
+        <p class="role-desc">Help spread Ilmistan's mission in your city or community abroad. Organize awareness drives, connect with local mosques and community centers, and support enrollment campaigns.</p>
+        <div class="role-tags">
+          <span class="tag">Pakistan & Diaspora</span>
+          <span class="tag">Social Media</span>
+          <span class="tag">Ground Events</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-icon">💻</div>
+        <div class="role-type">Technical</div>
+        <div class="role-title">Tech Volunteer</div>
+        <div class="role-urdu">ٹیک رضاکار</div>
+        <p class="role-desc">Developers, designers, and data analysts are needed to help build and improve Ilmistan's platform — from UI improvements to data dashboards to accessibility features.</p>
+        <div class="role-tags">
+          <span class="tag">Remote</span>
+          <span class="tag">Dev / Design / Data</span>
+          <span class="tag">Flexible</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="section impact-section" id="impact">
+  <div class="container">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Start Making <em>Impact</em></h2>
+    <p class="section-desc">Getting started is simple. From application to your first session in as little as one week.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">Apply Online</div>
+        <p class="step-desc">Fill out the registration form below. Tell us about your skills, availability, and which role interests you most.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">📞</div>
+        <div class="step-title">Short Interview</div>
+        <p class="step-desc">Our volunteer coordinator will reach out for a brief 15-minute call to understand your background and match you with the right role.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🎓</div>
+        <div class="step-title">Onboarding</div>
+        <p class="step-desc">Join a short orientation session, get access to resources, and meet your team. We will set you up with everything you need to succeed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon">🚀</div>
+        <div class="step-title">Begin Volunteering</div>
+        <p class="step-desc">Start your first session and see the direct impact of your contribution on students across Pakistan and the diaspora.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PERKS -->
+<section class="section" id="perks">
+  <div class="container">
+    <div class="section-eyebrow">Why Volunteer</div>
+    <h2 class="section-title">What You <em>Gain</em></h2>
+    <p class="section-desc">Volunteering with Ilmistan is more than giving — it is a two-way investment in Pakistan's future and your own growth.</p>
+    <div class="perks-grid">
+      <div class="perk">
+        <div class="perk-icon teal">🏅</div>
+        <div>
+          <div class="perk-title">Official Certificate</div>
+          <p class="perk-desc">Receive a verified Volunteer Certificate from Ilmistan recognizing your contribution — valuable for CVs, visa applications, and university portfolios.</p>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon gold">🌐</div>
+        <div>
+          <div class="perk-title">Global Network</div>
+          <p class="perk-desc">Connect with 320+ educators, professionals, and changemakers from Pakistan and across the world who share your passion for education.</p>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon teal">📈</div>
+        <div>
+          <div class="perk-title">Skill Development</div>
+          <p class="perk-desc">Sharpen your teaching, mentoring, communication, and leadership skills. Access Ilmistan's internal training workshops and teaching resources.</p>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon gold">🤝</div>
+        <div>
+          <div class="perk-title">Flexible Commitment</div>
+          <p class="perk-desc">Volunteer as little as 2 hours per week or as much as you can give. We respect your time and work around your schedule — no rigid contracts.</p>
+        </div>
+      </div>
+      <div class="perk wide">
+        <div class="perk-icon teal">❤️</div>
+        <div>
+          <div class="perk-title">Real, Measurable Impact</div>
+          <p class="perk-desc">See direct results — students whose grades improved, whose university admissions succeeded, whose lives changed because of your lessons. We share monthly impact reports with all volunteers so you always know the difference you are making.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER STORIES -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-eyebrow">Volunteer Stories</div>
+    <h2 class="section-title">Voices from Our <em>Team</em></h2>
+    <p class="section-desc" style="margin-bottom:40px">Hear from the educators and professionals already making a difference.</p>
+    <div class="testimonials">
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Main London mein accountant hoon — har Hafte 2 ghantey Ilmistan ke liye padhata hoon. Jab mera student ka A-grade aata hai, woh ehsaas — paise se nahi milta."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ZA</div>
+          <div>
+            <div class="testi-name">Zahid Abbas</div>
+            <div class="testi-meta">Maths Volunteer · London, UK</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As a doctor in Karachi, I mentor pre-medical students. Seeing them get into medical college is the biggest reward I could ask for. Ilmistan made it so easy to contribute."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NI</div>
+          <div>
+            <div class="testi-name">Dr. Nadia Iqbal</div>
+            <div class="testi-meta">Career Mentor · Karachi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I help create MCQ banks for Chemistry. The flexible schedule means I contribute from my hostel between my own studies. It's the best thing I've done in university."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">HR</div>
+          <div>
+            <div class="testi-name">Hamza Raza</div>
+            <div class="testi-meta">Content Volunteer · NUST, Islamabad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-bg"></div>
+  <h2>Your Time.<br><span>Their Future.</span></h2>
+  <p>It takes only a few hours a week to change a child's educational journey forever. Pakistan's students need you.</p>
+  <div class="cta-actions">
+    <a href="#register" class="btn-primary">Register as Volunteer ✦</a>
+    <a href="tel:+923001234567" class="btn-secondary">📞 Talk to Us</a>
+  </div>
+</div>
+
+<!-- REGISTRATION FORM -->
+<div class="register-section" id="register">
+  <div class="register-inner">
+    <div class="section-eyebrow" style="text-align:center">Volunteer Registration</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:8px">Join <em>Ilmistan</em></h2>
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:40px">Complete the form below. Our volunteer team will contact you within 48 hours.</p>
+
+    <!-- PERSONAL INFORMATION -->
+    <div class="form-section-title">Personal <span>Information</span></div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" type="text" id="fullName" placeholder="Your full name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">CNIC / Passport No.</label>
+        <input class="form-input" type="text" id="cnic" placeholder="e.g. 42101-1234567-1"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / WhatsApp</label>
+        <input class="form-input" type="tel" id="phone" placeholder="+92 300 0000000"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" id="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">City / Location</label>
+        <input class="form-input" type="text" id="city" placeholder="e.g. Lahore or Dubai, UAE"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Country of Residence</label>
+        <select class="form-select" id="country">
+          <option value="">Select country...</option>
+          <option>Pakistan</option>
+          <option>United Kingdom</option>
+          <option>United Arab Emirates</option>
+          <option>United States</option>
+          <option>Canada</option>
+          <option>Saudi Arabia</option>
+          <option>Qatar</option>
+          <option>Kuwait</option>
+          <option>Australia</option>
+          <option>Germany</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="form-divider"/>
+
+    <!-- PROFESSIONAL BACKGROUND -->
+    <div class="form-section-title">Professional <span>Background</span></div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Highest Qualification</label>
+        <select class="form-select" id="qualification">
+          <option value="">Select qualification...</option>
+          <option>Intermediate / A-Levels</option>
+          <option>Bachelor's Degree (BA / BSc / BEng)</option>
+          <option>Master's Degree (MA / MSc / MBA)</option>
+          <option>MPhil / PhD</option>
+          <option>MBBS / MD</option>
+          <option>BE / BEng</option>
+          <option>Other Professional Degree</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Current Profession</label>
+        <input class="form-input" type="text" id="profession" placeholder="e.g. Teacher, Doctor, Engineer, Student"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Years of Experience</label>
+        <select class="form-select" id="experience">
+          <option value="">Select...</option>
+          <option>Currently a Student</option>
+          <option>0–1 Years</option>
+          <option>1–3 Years</option>
+          <option>3–5 Years</option>
+          <option>5–10 Years</option>
+          <option>10+ Years</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">LinkedIn / Portfolio (Optional)</label>
+        <input class="form-input" type="url" id="linkedin" placeholder="https://linkedin.com/in/..."/>
+      </div>
+    </div>
+
+    <hr class="form-divider"/>
+
+    <!-- VOLUNTEER PREFERENCES -->
+    <div class="form-section-title">Volunteer <span>Preferences</span></div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label class="form-label">Preferred Volunteer Role</label>
+        <select class="form-select" id="role">
+          <option value="">Select a role...</option>
+          <option>Subject Teacher (Live Sessions)</option>
+          <option>Subject Teacher (Recorded Lectures)</option>
+          <option>AI Tutor Trainer</option>
+          <option>Content Creator (Notes / MCQs / Worksheets)</option>
+          <option>Career Mentor</option>
+          <option>Community Ambassador</option>
+          <option>Tech Volunteer (Developer / Designer / Data)</option>
+          <option>Open to Any Role</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Subject(s) / Area(s) of Expertise</label>
+        <input class="form-input" type="text" id="subjects" placeholder="e.g. Physics, Mathematics, English, Chemistry — or Career Counselling, Web Development..."/>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Grade Level(s) You Can Support</label>
+        <div class="checkbox-group" style="margin-top:4px">
+          <label class="checkbox-item"><input type="checkbox" value="primary"> <label>Primary (1–5)</label></label>
+          <label class="checkbox-item"><input type="checkbox" value="middle"> <label>Middle (6–8)</label></label>
+          <label class="checkbox-item"><input type="checkbox" value="matric"> <label>Matric (9–10)</label></label>
+          <label class="checkbox-item"><input type="checkbox" value="inter"> <label>Intermediate (11–12)</label></label>
+          <label class="checkbox-item"><input type="checkbox" value="any"> <label>Any Level</label></label>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Weekly Availability</label>
+        <div class="radio-group" style="margin-top:4px">
+          <label class="radio-item"><input type="radio" name="availability" value="1-2"> <label>1–2 hours/week</label></label>
+          <label class="radio-item"><input type="radio" name="availability" value="3-5"> <label>3–5 hours/week</label></label>
+          <label class="radio-item"><input type="radio" name="availability" value="5-10"> <label>5–10 hours/week</label></label>
+          <label class="radio-item"><input type="radio" name="availability" value="10+"> <label>10+ hours/week</label></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Schedule</label>
+        <select class="form-select" id="schedule">
+          <option value="">Select preference...</option>
+          <option>Weekdays — Morning (9am–12pm PKT)</option>
+          <option>Weekdays — Afternoon (12pm–5pm PKT)</option>
+          <option>Weekdays — Evening (5pm–10pm PKT)</option>
+          <option>Weekends Only</option>
+          <option>Flexible / Anytime</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Teaching Language</label>
+        <select class="form-select" id="language">
+          <option value="">Select...</option>
+          <option>Urdu</option>
+          <option>English</option>
+          <option>Both Urdu & English</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="form-divider"/>
+
+    <!-- MOTIVATION -->
+    <div class="form-section-title">Your <span>Motivation</span></div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label class="form-label">Why do you want to volunteer with Ilmistan?</label>
+        <textarea class="form-textarea" id="motivation" placeholder="Share what inspires you to volunteer — your story, your motivation, or a personal connection to education in Pakistan..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Any Previous Volunteering or Teaching Experience?</label>
+        <textarea class="form-textarea" id="prevExp" style="min-height:80px" placeholder="Briefly describe any prior teaching, tutoring, mentoring, or community work (optional)..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">How did you hear about Ilmistan Volunteer Program?</label>
+        <select class="form-select" id="source">
+          <option value="">Select...</option>
+          <option>WhatsApp / Family & Friends</option>
+          <option>Facebook</option>
+          <option>Instagram</option>
+          <option>LinkedIn</option>
+          <option>YouTube</option>
+          <option>Ilmistan Website</option>
+          <option>Community Event / Mosque</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+      Submit Volunteer Application →
+    </button>
+    <p class="privacy-note">
+      By submitting, you agree to Ilmistan's <a href="#">Privacy Policy</a> and <a href="#">Volunteer Terms</a>.<br>
+      Your information is kept confidential and used only for volunteer coordination.
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner" style="max-width:1100px;margin:0 auto">
+    <div class="footer-brand">
+      <div class="logo">Ilm<span>istan</span></div>
+      <p class="footer-desc">Pakistan's fully online school & college — affiliated with FBISE. Quality education from anywhere in the world.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">Matric (9th–10th)</a></li>
+        <li><a href="#">Pre-Medical</a></li>
+        <li><a href="#">Pre-Engineering</a></li>
+        <li><a href="#">General Science</a></li>
+        <li><a href="#">Skill Courses</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Volunteer</h4>
+      <ul>
+        <li><a href="#roles">Open Roles</a></li>
+        <li><a href="#impact">How It Works</a></li>
+        <li><a href="#perks">Volunteer Perks</a></li>
+        <li><a href="#register">Apply Now</a></li>
+        <li><a href="#">Volunteer FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">volunteer@ilmistan.pk</a></li>
+        <li><a href="#">+92 300 0000000</a></li>
+        <li><a href="#">Islamabad Office</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:1100px;margin:0 auto">
+    <span class="footer-copy">© 2025 Ilmistan Education (Pvt) Ltd. All rights reserved.</span>
+    <div class="footer-fbise" style="border-color:rgba(74,222,128,0.2)">🏛️ FBISE Affiliated · Islamabad</div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit() {
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const role = document.getElementById('role').value;
+
+  if (!name || !email || !phone || !role) {
+    alert('Please fill in at least your Name, Phone, Email, and preferred Role before submitting.');
+    return;
+  }
+
+  document.getElementById('successOverlay').classList.add('show');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>

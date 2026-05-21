@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ilmistan – Pakistan's Online School & College</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060f0a;
+  --bg2:#081209;
+  --surface:#0e1f12;
+  --surface2:#122818;
+  --gold:#4ade80;
+  --gold2:#86efac;
+  --teal:#22c55e;
+  --teal2:#bbf7d0;
+  --white:#edf7f0;
+  --muted:#7aa882;
+  --border:rgba(74,222,128,0.09);
+  --red:#f87171;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:rgba(6,15,10,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  color:var(--white);letter-spacing:-0.5px;
+}
+.logo span{color:var(--gold)}
+.logo sub{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:11px;color:var(--muted);
+  font-style:normal;vertical-align:middle;margin-right:6px;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:13px;font-weight:500;letter-spacing:0.3px;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:var(--gold);color:#060f0a;
+  padding:10px 24px;border-radius:4px;
+  font-size:13px;font-weight:700;text-decoration:none;
+  transition:background .2s,transform .1s;
+  letter-spacing:0.3px;
+}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 48px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 40%, rgba(34,197,94,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 20% 60%, rgba(74,222,128,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(14,31,18,0.9) 0%, transparent 70%);
+}
+/* animated grid */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-content{position:relative;max-width:680px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(74,222,128,0.35);
+  background:rgba(74,222,128,0.07);
+  color:var(--gold);
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;
+  padding:7px 18px;border-radius:2px;margin-bottom:32px;
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.7)}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,7vw,96px);
+  font-weight:700;line-height:0.95;
+  letter-spacing:-3px;
+  margin-bottom:8px;
+}
+.hero h1 .line2{color:var(--gold);font-style:italic}
+.hero-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:18px;color:var(--muted);
+  margin:16px 0 28px;direction:rtl;
+}
+.hero-desc{
+  font-size:16px;color:var(--muted);line-height:1.75;
+  max-width:520px;margin-bottom:44px;font-weight:300;
+}
+.hero-desc strong{color:var(--teal);font-weight:600}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--gold);color:#060f0a;
+  padding:15px 36px;border-radius:4px;
+  font-size:14px;font-weight:700;text-decoration:none;
+  letter-spacing:0.5px;
+  transition:all .2s;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(74,222,128,0.3)}
+.btn-secondary{
+  border:1px solid var(--border);color:var(--white);
+  padding:15px 36px;border-radius:4px;
+  font-size:14px;font-weight:500;text-decoration:none;
+  transition:all .2s;background:transparent;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.25);background:var(--surface)}
+
+/* hero visual */
+.hero-visual{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:45%;max-width:580px;
+  display:flex;flex-direction:column;gap:12px;padding:40px;
+  pointer-events:none;
+}
+.hero-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;padding:20px 24px;
+  display:flex;align-items:center;gap:16px;
+  animation:floatUp 0.8s ease forwards;
+  opacity:0;transform:translateY(20px);
+}
+.hero-card:nth-child(1){animation-delay:0.2s}
+.hero-card:nth-child(2){animation-delay:0.5s;margin-left:32px}
+.hero-card:nth-child(3){animation-delay:0.8s;margin-left:16px}
+@keyframes floatUp{to{opacity:1;transform:translateY(0)}}
+.hc-icon{
+  width:44px;height:44px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.hc-icon.g{background:rgba(34,197,94,0.12);color:var(--teal)}
+.hc-icon.y{background:rgba(74,222,128,0.12);color:var(--gold)}
+.hc-icon.r{background:rgba(248,113,113,0.12);color:var(--red)}
+.hc-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:2px}
+.hc-sub{font-size:12px;color:var(--muted)}
+.hc-badge{
+  margin-left:auto;
+  background:rgba(34,197,94,0.15);color:var(--teal);
+  font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;
+}
+.hc-badge.y{background:rgba(74,222,128,0.15);color:var(--gold)}
+
+/* ── STATS ── */
+.stats{
+  padding:60px 48px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.stats-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat-item{
+  text-align:center;padding:20px 32px;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:700;line-height:1;
+  color:var(--gold);margin-bottom:6px;
+}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:500}
+.stat-sub{font-size:11px;color:rgba(136,146,164,0.6);margin-top:2px}
+
+/* ── SECTION COMMON ── */
+.section{padding:100px 48px}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4vw,52px);
+  font-weight:700;line-height:1.1;letter-spacing:-1px;
+  margin-bottom:16px;
+}
+.section-title em{color:var(--teal);font-style:italic}
+.section-desc{color:var(--muted);font-size:15px;max-width:560px;line-height:1.8;margin-bottom:56px}
+
+/* ── PROGRAMS ── */
+.programs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:16px;
+}
+.prog-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;padding:32px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+  cursor:pointer;
+}
+.prog-card:hover{border-color:rgba(74,222,128,0.3);transform:translateY(-4px)}
+.prog-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.prog-card:hover::before{transform:scaleX(1)}
+.prog-icon{font-size:36px;margin-bottom:20px}
+.prog-level{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal);font-weight:700;margin-bottom:8px;
+}
+.prog-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;margin-bottom:8px;
+}
+.prog-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:13px;color:var(--muted);margin-bottom:14px;direction:rtl;
+}
+.prog-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.prog-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-size:11px;padding:4px 12px;border-radius:20px;
+  background:rgba(255,255,255,0.05);color:var(--muted);
+  border:1px solid var(--border);font-weight:500;
+}
+.prog-footer{
+  margin-top:24px;padding-top:20px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.prog-fee{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);font-weight:600}
+.prog-fee small{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;color:var(--muted);display:block}
+.prog-btn{
+  background:rgba(74,222,128,0.1);color:var(--gold);
+  border:1px solid rgba(74,222,128,0.3);
+  padding:8px 18px;border-radius:4px;
+  font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .2s;text-decoration:none;
+}
+.prog-btn:hover{background:var(--gold);color:#060f0a}
+
+/* ── HOW IT WORKS ── */
+.how-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.steps{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;
+  margin-top:16px;
+}
+.step{
+  padding:40px 32px;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.step:last-child{border-right:none}
+.step-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;font-weight:700;line-height:1;
+  color:rgba(232,184,75,0.12);
+  position:absolute;top:24px;right:24px;
+  pointer-events:none;
+}
+.step-icon{
+  width:52px;height:52px;border-radius:8px;
+  background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:20px;
+}
+.step-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── FEATURES ── */
+.features-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.feat{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:32px;
+  display:flex;gap:20px;align-items:flex-start;
+  transition:border-color .2s;
+}
+.feat:hover{border-color:rgba(34,197,94,0.25)}
+.feat.wide{grid-column:span 2}
+.feat-icon{
+  width:48px;height:48px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.feat-icon.teal{background:rgba(34,197,94,0.10);border:1px solid rgba(34,197,94,0.18)}
+.feat-icon.gold{background:rgba(74,222,128,0.10);border:1px solid rgba(74,222,128,0.18)}
+.feat-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.feat-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:var(--muted);margin-bottom:8px;direction:rtl}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── FBISE BADGE SECTION ── */
+.fbise-section{
+  padding:80px 48px;
+  background:linear-gradient(135deg,rgba(74,222,128,0.05) 0%, rgba(34,197,94,0.05) 100%);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.fbise-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.fbise-badge-big{
+  width:200px;height:200px;
+  border:2px solid rgba(74,222,128,0.45);
+  border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;margin:0 auto;
+  background:radial-gradient(circle, rgba(74,222,128,0.08), transparent 70%);
+  position:relative;
+}
+.fbise-badge-big::before{
+  content:'';position:absolute;inset:-8px;
+  border:1px solid rgba(74,222,128,0.15);border-radius:50%;
+}
+.fbise-badge-big::after{
+  content:'';position:absolute;inset:-16px;
+  border:1px dashed rgba(74,222,128,0.08);border-radius:50%;
+}
+.fbise-seal{font-size:52px}
+.fbise-badge-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;text-align:center;line-height:1.2}
+.fbise-badge-sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.fbise-text h2{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;margin-bottom:16px;line-height:1.2}
+.fbise-text p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.fbise-checks{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fbise-checks li{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.fbise-checks li::before{content:'✓';color:var(--teal);font-weight:700;font-size:14px;flex-shrink:0}
+
+/* ── TESTIMONIALS ── */
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0}
+.testi{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:28px;
+}
+.testi-stars{color:var(--gold);font-size:13px;margin-bottom:14px;letter-spacing:2px}
+.testi-text{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:#060f0a;flex-shrink:0;
+}
+.testi-name{font-size:13px;font-weight:700}
+.testi-meta{font-size:11px;color:var(--muted)}
+
+/* ── ENROLL CTA ── */
+.cta-section{
+  padding:120px 48px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(34,197,94,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(74,222,128,0.05) 0%, transparent 60%);
+}
+.cta-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,68px);
+  font-weight:700;letter-spacing:-2px;line-height:1.05;
+  position:relative;margin-bottom:20px;
+}
+.cta-section h2 span{color:var(--gold)}
+.cta-section p{
+  font-size:16px;color:var(--muted);max-width:500px;
+  margin:0 auto 48px;line-height:1.8;position:relative;
+}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ── ENROLL FORM ── */
+.enroll-section{
+  background:var(--surface2);
+  border-top:1px solid var(--border);
+  padding:80px 48px;
+}
+.enroll-inner{
+  max-width:700px;margin:0 auto;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full{grid-column:span 2}
+.form-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase}
+.form-input,.form-select{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;padding:14px 18px;
+  color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+  outline:none;transition:border-color .2s;width:100%;
+}
+.form-input:focus,.form-select:focus{border-color:rgba(232,184,75,0.5)}
+.form-input::placeholder{color:rgba(136,146,164,0.5)}
+.form-select option{background:var(--surface2)}
+.submit-btn{
+  width:100%;padding:16px;
+  background:var(--gold);color:#060f0a;
+  border:none;border-radius:4px;
+  font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.5px;
+  transition:all .2s;margin-top:8px;
+}
+.submit-btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(74,222,128,0.3)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:60px 48px 32px;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  margin-bottom:48px;
+}
+.footer-brand .logo{font-size:28px;display:inline-block;margin-bottom:14px}
+.footer-desc{font-size:13px;color:var(--muted);line-height:1.8;max-width:260px}
+.footer-col h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:rgba(136,146,164,0.7);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-size:12px;color:rgba(136,146,164,0.5)}
+.footer-fbise{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;color:var(--teal);
+  border:1px solid rgba(34,197,94,0.2);
+  padding:6px 16px;border-radius:2px;letter-spacing:1px;
+}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{padding:100px 24px 60px;min-height:auto}
+  .hero-visual{display:none}
+  .hero-content{max-width:100%}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-item:last-child,.stat-item:nth-child(2){border-bottom:none}
+  .section{padding:64px 24px}
+  .features-grid{grid-template-columns:1fr}
+  .feat.wide{grid-column:span 1}
+  .fbise-inner{grid-template-columns:1fr;gap:40px}
+  .testimonials{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:32px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-right:none;border-bottom:1px solid var(--border)}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:span 1}
+  .cta-section,.enroll-section,.fbise-section{padding:64px 24px}
+  footer{padding:48px 24px 24px}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
+}
+
+/* entrance animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp 0.7s ease forwards;opacity:0}
+.hero-content>*:nth-child(1){animation-delay:.1s}
+.hero-content>*:nth-child(2){animation-delay:.25s}
+.hero-content>*:nth-child(3){animation-delay:.35s}
+.hero-content>*:nth-child(4){animation-delay:.45s}
+.hero-content>*:nth-child(5){animation-delay:.55s}
+
+.nav-links a.active{color:var(--white);border-bottom:2px solid var(--gold);padding-bottom:2px}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--muted);
+  font-size:18px;padding:6px 12px;border-radius:4px;cursor:pointer}
+@media(max-width:768px){
+  nav{flex-wrap:wrap;padding:14px 20px;gap:10px}
+  .nav-toggle{display:block}
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;background:var(--surface);
+    border:1px solid var(--border);border-radius:8px;padding:8px 0;order:3}
+  .nav-links.open{display:flex}
+  .nav-links li a{padding:12px 20px;display:block;border-bottom:1px solid var(--border)}
+  .nav-links li:last-child a{border-bottom:none}
+  .nav-cta{font-size:12px;padding:8px 16px}
+  .logo{font-size:20px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo" style="text-decoration:none">Ilm<span>istan</span> <sub>علم</sub></a>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="drive.html">National Drive</a></li>
+    <li><a href="volunteer.html">Volunteer</a></li>
+    <li><a href="index.html#programs">Programs</a></li>
+    <li><a href="index.html#enroll">Enroll</a></li>
+  </ul>
+  <a href="index.html#enroll" class="nav-cta">Apply Now →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎓 FBISE Affiliated · Pakistan's Online School</div>
+    <h1>
+      Learn From<br>
+      <span class="line2">Anywhere.</span>
+    </h1>
+    <div class="hero-urdu">پاکستان کا آن لائن اسکول اور کالج</div>
+    <p class="hero-desc">
+      Ilmistan is Pakistan's fully online school & college — <strong>FBISE affiliated</strong>.
+      Study Matric & Intermediate with live classes, recorded lectures, and verified certificates. 
+      From your home, anywhere in the world.
+    </p>
+    <div class="hero-actions">
+      <a href="#enroll" class="btn-primary">Start Enrollment ✦</a>
+      <a href="#programs" class="btn-secondary">View Programs →</a>
+    </div>
+  </div>
+
+  <!-- Floating cards -->
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hc-icon g">📡</div>
+      <div>
+        <div class="hc-title">Live Class Started</div>
+        <div class="hc-sub">Physics — 11th Grade · 47 students online</div>
+      </div>
+      <span class="hc-badge">LIVE</span>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon y">🏅</div>
+      <div>
+        <div class="hc-title">Certificate Issued</div>
+        <div class="hc-sub">FBISE Verified · Aisha Khan · Pre-Medical</div>
+      </div>
+      <span class="hc-badge y">New</span>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon g">📈</div>
+      <div>
+        <div class="hc-title">Students Enrolled</div>
+        <div class="hc-sub">2,400+ learners across Pakistan & abroad</div>
+      </div>
+      <span class="hc-badge">Growing</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">2,400<span style="font-size:32px;color:var(--teal)">+</span></div>
+      <div class="stat-label">Students Enrolled</div>
+      <div class="stat-sub">Across Pakistan & Overseas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<span style="font-size:32px;color:var(--teal)">%</span></div>
+      <div class="stat-label">Pass Rate</div>
+      <div class="stat-sub">FBISE Annual Exams</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">120<span style="font-size:32px;color:var(--teal)">+</span></div>
+      <div class="stat-label">Expert Teachers</div>
+      <div class="stat-sub">Verified & Qualified</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Classes Offered</div>
+      <div class="stat-sub">Pre Nursery to Grade 12</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="section" id="programs">
+  <div class="container">
+    <div class="section-eyebrow">Academic Programs</div>
+    <h2 class="section-title">Choose Your <em>Class</em></h2>
+    <p class="section-desc">Pre Nursery se lekar Grade 12 tak — sab classes available hain. FBISE affiliated. Live classes, recorded lectures, aur verified certificates.</p>
+
+    <!-- FEES SUMMARY TABLE -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:56px;">
+      <div style="padding:20px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;">
+        <span style="font-size:18px">💰</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;">Fee Structure — Monthly</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div style="padding:20px 28px;border-right:1px solid var(--border);">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;">Pre Nursery · Nursery · KG</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1;">1,000</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">PKR per month</div>
+        </div>
+        <div style="padding:20px 28px;border-right:1px solid var(--border);">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;">Grade 1 to Grade 8</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1;">1,000</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">PKR per month</div>
+        </div>
+        <div style="padding:20px 28px;border-right:1px solid var(--border);">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;">Grade 9–10 · Arts (Matric)</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1;">2,500</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">PKR per month</div>
+        </div>
+        <div style="padding:20px 28px;">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;">Grade 11–12 Science</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1;">3,500</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">PKR per month</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px;margin-top:8px">
+      <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700">Early Years — PKR 1,000/month</span>
+    </div>
+    <div class="programs-grid" style="margin-bottom:40px">
+
+      <div class="prog-card">
+        <div class="prog-icon">🌱</div>
+        <div class="prog-level">Early Years · Age 2.5–3</div>
+        <div class="prog-title">Pre Nursery</div>
+        <div class="prog-urdu">پری نرسری</div>
+        <p class="prog-desc">Colours, shapes, numbers 1–10, alphabets, basic motor skills. Fun activity-based online sessions with animated lessons. Perfect start for your child.</p>
+        <div class="prog-tags">
+          <span class="tag">Alphabets</span><span class="tag">Numbers</span><span class="tag">Activities</span>
+        </div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">🌼</div>
+        <div class="prog-level">Early Years · Age 3–4</div>
+        <div class="prog-title">Nursery</div>
+        <div class="prog-urdu">نرسری</div>
+        <p class="prog-desc">Reading readiness, Urdu & English alphabets, counting 1–20, drawing, and social skills. Interactive live sessions 3 days a week.</p>
+        <div class="prog-tags">
+          <span class="tag">Urdu</span><span class="tag">English</span><span class="tag">Maths</span>
+        </div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">⭐</div>
+        <div class="prog-level">Early Years · Age 4–5</div>
+        <div class="prog-title">Kindergarten (KG)</div>
+        <div class="prog-urdu">کنڈرگارٹن</div>
+        <p class="prog-desc">Full reading & writing in Urdu and English, numbers up to 100, basic addition & subtraction, science concepts through stories and visuals.</p>
+        <div class="prog-tags">
+          <span class="tag">Reading</span><span class="tag">Writing</span><span class="tag">Science</span>
+        </div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRIMARY -->
+    <div style="margin-bottom:12px">
+      <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700">Primary School (Grade 1–3) — PKR 1,000/month</span>
+    </div>
+    <div class="programs-grid" style="margin-bottom:40px">
+
+      <div class="prog-card">
+        <div class="prog-icon">📗</div>
+        <div class="prog-level">Primary · Grade 1</div>
+        <div class="prog-title">Grade 1</div>
+        <div class="prog-urdu">پہلی جماعت</div>
+        <p class="prog-desc">Urdu, English, Maths, General Knowledge, Islamiyat. Foundation subjects with daily live classes and fun homework activities.</p>
+        <div class="prog-tags"><span class="tag">Urdu</span><span class="tag">English</span><span class="tag">Maths</span><span class="tag">GK</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">📘</div>
+        <div class="prog-level">Primary · Grade 2</div>
+        <div class="prog-title">Grade 2</div>
+        <div class="prog-urdu">دوسری جماعت</div>
+        <p class="prog-desc">Expanded Urdu grammar, English sentences, multiplication tables, basic Science & Social Studies. Weekly quizzes and progress reports.</p>
+        <div class="prog-tags"><span class="tag">Urdu</span><span class="tag">English</span><span class="tag">Maths</span><span class="tag">Science</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">📙</div>
+        <div class="prog-level">Primary · Grade 3</div>
+        <div class="prog-title">Grade 3</div>
+        <div class="prog-urdu">تیسری جماعت</div>
+        <p class="prog-desc">Paragraph writing, division & fractions, Science experiments explained online, Social Studies Pakistan focus. Monthly assessments.</p>
+        <div class="prog-tags"><span class="tag">Urdu</span><span class="tag">English</span><span class="tag">Maths</span><span class="tag">Science</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MIDDLE SCHOOL -->
+    <div style="margin-bottom:12px">
+      <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700">Middle School (Grade 4–8) — PKR 1,000/month</span>
+    </div>
+    <div class="programs-grid" style="margin-bottom:40px">
+
+      <div class="prog-card">
+        <div class="prog-icon">🔢</div>
+        <div class="prog-level">Middle · Grade 4–5</div>
+        <div class="prog-title">Grade 4 & 5</div>
+        <div class="prog-urdu">چوتھی اور پانچویں جماعت</div>
+        <p class="prog-desc">All core subjects: Urdu, English, Maths, Science, Social Studies, Islamiyat, Computer. Builds strong academic foundation for higher classes.</p>
+        <div class="prog-tags"><span class="tag">All Subjects</span><span class="tag">Computer</span><span class="tag">Islamiyat</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">🧪</div>
+        <div class="prog-level">Middle · Grade 6–7</div>
+        <div class="prog-title">Grade 6 & 7</div>
+        <div class="prog-urdu">چھٹی اور ساتویں جماعت</div>
+        <p class="prog-desc">Introduction to separate Science subjects — Biology, Physics, Chemistry concepts. Algebra, geometry, essay writing. PEC exam preparation.</p>
+        <div class="prog-tags"><span class="tag">Science</span><span class="tag">Algebra</span><span class="tag">PEC Prep</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">📊</div>
+        <div class="prog-level">Middle · Grade 8</div>
+        <div class="prog-title">Grade 8</div>
+        <div class="prog-urdu">آٹھویں جماعت</div>
+        <p class="prog-desc">Board exam preparation — PEC 8th Grade. Full syllabus coverage, past papers, mock tests, and result-oriented teaching. Strong Matric foundation.</p>
+        <div class="prog-tags"><span class="tag">PEC Board</span><span class="tag">Mock Tests</span><span class="tag">Past Papers</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 1,000<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MATRIC -->
+    <div style="margin-bottom:12px">
+      <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700">Matric / SSC (Grade 9–10) — PKR 2,500/month</span>
+    </div>
+    <div class="programs-grid" style="margin-bottom:40px">
+
+      <div class="prog-card">
+        <div class="prog-icon">📐</div>
+        <div class="prog-level">Matric · SSC Part 1</div>
+        <div class="prog-title">Grade 9 — Science</div>
+        <div class="prog-urdu">نہم جماعت — سائنس</div>
+        <p class="prog-desc">Biology, Chemistry, Physics, Maths, Urdu, English, Islamiyat, Pakistan Studies. FBISE registered. Daily live classes and full board exam preparation.</p>
+        <div class="prog-tags"><span class="tag">Science</span><span class="tag">FBISE</span><span class="tag">Live Classes</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 2,500<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">📜</div>
+        <div class="prog-level">Matric · SSC Part 1</div>
+        <div class="prog-title">Grade 9 — Arts</div>
+        <div class="prog-urdu">نہم جماعت — آرٹس</div>
+        <p class="prog-desc">Urdu, English, Islamiyat, Pakistan Studies, History, Geography, Economics. Perfect for students aiming for government service, law, or humanities.</p>
+        <div class="prog-tags"><span class="tag">Arts</span><span class="tag">FBISE</span><span class="tag">History</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 2,500<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">🎓</div>
+        <div class="prog-level">Matric · SSC Part 2</div>
+        <div class="prog-title">Grade 10 — Science & Arts</div>
+        <div class="prog-urdu">دہم جماعت — سائنس اور آرٹس</div>
+        <p class="prog-desc">Final Matric year with intensive board exam preparation. FBISE past papers, chapter-wise tests, and dedicated exam revision sessions. Both Science & Arts available.</p>
+        <div class="prog-tags"><span class="tag">FBISE Board</span><span class="tag">Science</span><span class="tag">Arts</span><span class="tag">Past Papers</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 2,500<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- INTERMEDIATE -->
+    <div style="margin-bottom:12px">
+      <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700">Intermediate / HSSC (Grade 11–12) — PKR 3,500/month</span>
+    </div>
+    <div class="programs-grid">
+
+      <div class="prog-card">
+        <div class="prog-icon">🔬</div>
+        <div class="prog-level">Intermediate · HSSC</div>
+        <div class="prog-title">Pre-Medical</div>
+        <div class="prog-urdu">پری میڈیکل</div>
+        <p class="prog-desc">Biology, Chemistry, Physics. Complete preparation for MDCAT and medical university entry. Live labs, past paper practice, and expert faculty.</p>
+        <div class="prog-tags"><span class="tag">Biology</span><span class="tag">Chemistry</span><span class="tag">Physics</span><span class="tag">MDCAT Prep</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 3,500<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">⚙️</div>
+        <div class="prog-level">Intermediate · HSSC</div>
+        <div class="prog-title">Pre-Engineering</div>
+        <div class="prog-urdu">پری انجینئرنگ</div>
+        <p class="prog-desc">Mathematics, Physics, Chemistry. Gateway to ECAT and top engineering universities. Problem-solving focused curriculum with weekly mock tests.</p>
+        <div class="prog-tags"><span class="tag">Mathematics</span><span class="tag">Physics</span><span class="tag">Chemistry</span><span class="tag">ECAT Prep</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 3,500<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">💼</div>
+        <div class="prog-level">Intermediate · HSSC</div>
+        <div class="prog-title">General Science / ICS</div>
+        <div class="prog-urdu">جنرل سائنس / آئی سی ایس</div>
+        <p class="prog-desc">Computer Science, Statistics, Economics. Perfect for students targeting IT, business, or government service. CSS & entry test preparation included.</p>
+        <div class="prog-tags"><span class="tag">Computer Science</span><span class="tag">Statistics</span><span class="tag">Economics</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 3,500<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-icon">📜</div>
+        <div class="prog-level">Intermediate · HSSC</div>
+        <div class="prog-title">Arts / Humanities</div>
+        <div class="prog-urdu">آرٹس / ہیومینٹیز</div>
+        <p class="prog-desc">Urdu, English, Islamiyat, History, Geography, Economics, Civics. Ideal for CSS, law, journalism, and social sciences. Strong analytical and writing focus.</p>
+        <div class="prog-tags"><span class="tag">Arts</span><span class="tag">CSS Prep</span><span class="tag">History</span><span class="tag">Economics</span></div>
+        <div class="prog-footer">
+          <div class="prog-fee">PKR 2,500<small>/month</small></div>
+          <a href="#enroll" class="prog-btn">Enroll →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="container">
+    <div class="section-eyebrow">Process</div>
+    <h2 class="section-title">How <em>Ilmistan</em> Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Apply Online</div>
+        <p class="step-desc">Fill the enrollment form below. No need to visit any office. Documents upload karo — bas.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">FBISE Registration</div>
+        <p class="step-desc">Hum aapko FBISE mein register karate hain. Aapko official roll number milta hai.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">📡</div>
+        <div class="step-title">Attend Live Classes</div>
+        <p class="step-desc">Microsoft Teams par roz live classes — recorded lectures bhi available for revision.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon">🏅</div>
+        <div class="step-title">Exam & Certificate</div>
+        <p class="step-desc">FBISE official exam dein — certificate milti hai jo pure Pakistan mein recognized hai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-eyebrow">Why Ilmistan</div>
+    <h2 class="section-title">Built for <em>Pakistan's</em> Students</h2>
+    <p class="section-desc">Every feature designed for real Pakistani students — from Karachi to Gilgit, from home to abroad.</p>
+
+    <div class="features-grid">
+      <div class="feat">
+        <div class="feat-icon teal">🎥</div>
+        <div>
+          <div class="feat-title">Live + Recorded Classes</div>
+          <div class="feat-urdu">لائیو اور ریکارڈڈ کلاسز</div>
+          <p class="feat-desc">Daily live classes on Microsoft Teams. Miss a class? Watch the recording anytime. No lecture is ever lost.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon gold">🌐</div>
+        <div>
+          <div class="feat-title">Urdu + English Medium</div>
+          <div class="feat-urdu">اردو اور انگریزی میڈیم</div>
+          <p class="feat-desc">Teachers explain in Urdu for clarity, curriculum follows English FBISE syllabus. Best of both worlds.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon teal">🤖</div>
+        <div>
+          <div class="feat-title">AI Tutor — 24/7</div>
+          <div class="feat-urdu">AI ٹیوٹر — چوبیس گھنٹے</div>
+          <p class="feat-desc">Ask any question in Urdu or English. Our AI tutor answers instantly — at 2am before exams, no problem.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon gold">📱</div>
+        <div>
+          <div class="feat-title">Mobile App — Low Data Mode</div>
+          <div class="feat-urdu">موبائل ایپ — کم ڈیٹا</div>
+          <p class="feat-desc">Android app with offline download. Study on slow internet or save lectures for later. No laptop needed.</p>
+        </div>
+      </div>
+      <div class="feat wide">
+        <div class="feat-icon teal">🌍</div>
+        <div>
+          <div class="feat-title">Study From Anywhere — Pakistan or Overseas</div>
+          <div class="feat-urdu">پاکستان یا بیرون ملک — کہیں سے بھی پڑھیں</div>
+          <p class="feat-desc">Live in Saudi Arabia, UAE, UK, or a remote village in KPK? It doesn't matter. Ilmistan reaches you wherever you are. FBISE certificate is internationally recognized — university admissions in Pakistan and abroad accepted.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FBISE AFFILIATION -->
+<div class="fbise-section">
+  <div class="container">
+    <div class="fbise-inner">
+      <div>
+        <div class="fbise-badge-big">
+          <div class="fbise-seal">🏛️</div>
+          <div class="fbise-badge-title">Federal Board<br>Affiliated</div>
+          <div class="fbise-badge-sub">FBISE · Islamabad</div>
+        </div>
+      </div>
+      <div class="fbise-text">
+        <div class="section-eyebrow">Official Recognition</div>
+        <h2>FBISE Affiliated &<br>Fully Recognized</h2>
+        <p>Ilmistan is officially affiliated with the Federal Board of Intermediate and Secondary Education (FBISE), Islamabad. Your certificate carries the same weight as any top school in Pakistan.</p>
+        <ul class="fbise-checks">
+          <li>Official FBISE Roll Number for every student</li>
+          <li>Matric & Intermediate certificates by Federal Board</li>
+          <li>Accepted by all Pakistani universities (HEC recognized)</li>
+          <li>Valid for overseas Pakistani students worldwide</li>
+          <li>Annual board exams conducted by FBISE directly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-eyebrow">Student Stories</div>
+    <h2 class="section-title">What Our <em>Students</em> Say</h2>
+    <p class="section-desc" style="margin-bottom:40px">Real students, real results.</p>
+    <div class="testimonials">
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Main Dubai mein rehta hoon aur ghar wapas aye bina apna Intermediate complete kar liya. FBISE certificate mili — university admission ho gaya Pakistan mein."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name">Ahmed Khan</div>
+            <div class="testi-meta">Pre-Engineering · Dubai, UAE</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Mere ghar mein koi school nahin tha 20km tak. Ilmistan ne mera MDCAT possible kiya. Ab main Rawalpindi Medical College mein hoon."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SF</div>
+          <div>
+            <div class="testi-name">Sana Fatima</div>
+            <div class="testi-meta">Pre-Medical · Kohistan, KPK</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Recorded lectures ki wajah se main apni job ke saath 11th aur 12th kar saka. AI tutor raat ko sawaal poochta tha — jawab milta tha foran."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">UH</div>
+          <div>
+            <div class="testi-name">Usman Haider</div>
+            <div class="testi-meta">General Science · Lahore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-bg"></div>
+  <h2>Your Education.<br><span>No Limits.</span></h2>
+  <p>Join thousands of students studying with Ilmistan — from Pakistan and across the world. FBISE affiliated. Future ready.</p>
+  <div class="cta-actions">
+    <a href="#enroll" class="btn-primary">Enroll Today ✦</a>
+    <a href="tel:+923001234567" class="btn-secondary">📞 Call Us</a>
+  </div>
+</div>
+
+<!-- ENROLL FORM -->
+<div class="enroll-section" id="enroll">
+  <div class="enroll-inner">
+    <div class="section-eyebrow" style="text-align:center">Admissions Open</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:8px">Enroll in <em>Ilmistan</em></h2>
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:40px">Fill the form below. Our team will contact you within 24 hours.</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Student Name</label>
+        <input class="form-input" type="text" placeholder="Full name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Father's Name</label>
+        <input class="form-input" type="text" placeholder="Father's full name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / WhatsApp</label>
+        <input class="form-input" type="tel" placeholder="+92 300 0000000"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Select Program</label>
+        <select class="form-select">
+          <option value="">Choose class / program...</option>
+          <optgroup label="── Early Years — PKR 1,000/month ──">
+            <option>Pre Nursery (Age 2.5–3) — PKR 1,000/month</option>
+            <option>Nursery (Age 3–4) — PKR 1,000/month</option>
+            <option>Kindergarten / KG (Age 4–5) — PKR 1,000/month</option>
+          </optgroup>
+          <optgroup label="── Primary School — PKR 1,000/month ──">
+            <option>Grade 1 — PKR 1,000/month</option>
+            <option>Grade 2 — PKR 1,000/month</option>
+            <option>Grade 3 — PKR 1,000/month</option>
+          </optgroup>
+          <optgroup label="── Middle School — PKR 1,000/month ──">
+            <option>Grade 4 — PKR 1,000/month</option>
+            <option>Grade 5 — PKR 1,000/month</option>
+            <option>Grade 6 — PKR 1,000/month</option>
+            <option>Grade 7 — PKR 1,000/month</option>
+            <option>Grade 8 — PKR 1,000/month</option>
+          </optgroup>
+          <optgroup label="── Matric / SSC — PKR 2,500/month ──">
+            <option>Grade 9 — Science (SSC Part 1) — PKR 2,500/month</option>
+            <option>Grade 9 — Arts (SSC Part 1) — PKR 2,500/month</option>
+            <option>Grade 10 — Science (SSC Part 2) — PKR 2,500/month</option>
+            <option>Grade 10 — Arts (SSC Part 2) — PKR 2,500/month</option>
+          </optgroup>
+          <optgroup label="── Intermediate / HSSC — PKR 3,500/month ──">
+            <option>Grade 11 — Pre-Medical — PKR 3,500/month</option>
+            <option>Grade 11 — Pre-Engineering — PKR 3,500/month</option>
+            <option>Grade 11 — General Science / ICS — PKR 3,500/month</option>
+            <option>Grade 11 — Arts / Humanities — PKR 2,500/month</option>
+            <option>Grade 12 — Pre-Medical — PKR 3,500/month</option>
+            <option>Grade 12 — Pre-Engineering — PKR 3,500/month</option>
+            <option>Grade 12 — General Science / ICS — PKR 3,500/month</option>
+            <option>Grade 12 — Arts / Humanities — PKR 2,500/month</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Location / City</label>
+        <input class="form-input" type="text" placeholder="City or Country"/>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Previous Education (Last Class Passed)</label>
+        <input class="form-input" type="text" placeholder="e.g. 8th Class from City School Karachi"/>
+      </div>
+    </div>
+    <button class="submit-btn" onclick="this.textContent='✓ Application Submitted! We will contact you within 24 hours.';this.style.background='#22c55e';this.style.color='#060f0a'">
+      Submit Application →
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner" style="max-width:1100px;margin:0 auto">
+    <div class="footer-brand">
+      <div class="logo">Ilm<span>istan</span></div>
+      <p class="footer-desc">Pakistan's fully online school & college — affiliated with FBISE. Quality education from anywhere in the world.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">Matric (9th–10th)</a></li>
+        <li><a href="#">Pre-Medical</a></li>
+        <li><a href="#">Pre-Engineering</a></li>
+        <li><a href="#">General Science</a></li>
+        <li><a href="#">Skill Courses</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ilmistan</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Teachers</a></li>
+        <li><a href="#">FBISE Affiliation</a></li>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">Results 2025</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">info@ilmistan.pk</a></li>
+        <li><a href="#">+92 300 0000000</a></li>
+        <li><a href="#">Islamabad Office</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:1100px;margin:0 auto">
+    <span class="footer-copy">© 2025 Ilmistan Education (Pvt) Ltd. All rights reserved.</span>
+    <div class="footer-fbise" style="border-color:rgba(74,222,128,0.2)">🏛️ FBISE Affiliated · Islamabad</div>
+  </div>
+</footer>
+
+</body>
+</html>
